@@ -10,7 +10,7 @@ const Actualite = sequelize.define('Actualite', {
   image:            { type: DataTypes.STRING(255) },
   publie:           { type: DataTypes.BOOLEAN, defaultValue: false },
   date_publication: { type: DataTypes.DATE },
-  auteur_id:        { type: DataTypes.INTEGER, allowNull: false }
+  auteur_id:        { type: DataTypes.INTEGER, allowNull: true }  // NULL si le compte de l'auteur a été supprimé (migration 011)
 }, {
   tableName:  'actualites',
   timestamps: true,

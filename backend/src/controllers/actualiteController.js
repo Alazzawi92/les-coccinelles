@@ -1,6 +1,7 @@
 // Contrôleur actualités — Les Coccinelles
 const { Actualite, User } = require('../models');
 const { succes, erreur, cree } = require('../utils/response');
+const { choisirChamps } = require('../utils/champsAutorises'); // Liste blanche (AN-10)
 
 const lister = async (req, res) => {
   try {
@@ -30,9 +31,12 @@ const getActualite = async (req, res) => {
   } catch (err) { return erreur(res, 'Erreur lors de la récupération'); }
 };
 
+// Champs qu'un super admin peut saisir (jamais id, auteur_id, dates techniques)
+const CHAMPS_ACTUALITE = ['titre', 'contenu', 'extrait', 'publie'];
+
 const creer = async (req, res) => {
   try {
-    const donnees = { ...req.body, auteur_id: req.user.id };
+    const donnees = { ...choisirChamps(req.body, CHAMPS_ACTUALITE), auteur_id: req.user.id };
     // Images d'actualités : dossier public séparé des documents privés
     if (req.file) donnees.image = `/uploads/actualites/${req.file.filename}`;
     if (donnees.publie) donnees.date_publication = new Date();
@@ -46,7 +50,7 @@ const modifier = async (req, res) => {
   try {
     const actualite = await Actualite.findByPk(req.params.id);
     if (!actualite) return erreur(res, 'Actualité non trouvée', 404);
-    await actualite.update(req.body);
+    await actualite.update(choisirChamps(req.body, CHAMPS_ACTUALITE)); // L'auteur d'origine ne change pas
     return succes(res, actualite, 'Actualité mise à jour');
   } catch (err) { return erreur(res, 'Erreur lors de la mise à jour'); }
 };

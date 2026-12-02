@@ -11,7 +11,8 @@ const Absence = sequelize.define('Absence', {
   motif:           { type: DataTypes.ENUM('maladie', 'vacances', 'rendez_vous', 'autre'), allowNull: false },
   description:     { type: DataTypes.TEXT },
   justificatif:    { type: DataTypes.STRING(255) },
-  statut:          { type: DataTypes.ENUM('en_attente', 'validee', 'refusee'), defaultValue: 'en_attente' },
+  statut:          { type: DataTypes.ENUM('en_attente', 'validee', 'refusee'), defaultValue: 'en_attente',
+                     validate: { isIn: [['en_attente', 'validee', 'refusee']] } }, // ENUM non contrôlé par validate() sans cette liste
   valide_par:      { type: DataTypes.INTEGER },
   date_validation: { type: DataTypes.DATE }
 }, {

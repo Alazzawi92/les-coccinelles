@@ -1,0 +1,18 @@
+image sha256:de0c3bae0471947a077fd38e93a2b0195ca9399a8951651b73d7f64ae0e988f4
+.env présent dans backend/ : true
+contenu de /app :
+.
+..
+.dockerignore
+.gitignore
+Dockerfile
+assets
+creer_admin.js
+node_modules
+package-lock.json
+package.json
+scripts
+seeds.js
+server.js
+src
+versions : 10.6.1 0.35.5 v20.20.2

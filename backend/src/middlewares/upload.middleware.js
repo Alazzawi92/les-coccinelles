@@ -3,6 +3,7 @@ const multer = require('multer');  // Gestion upload
 const path   = require('path');    // Gestion chemins
 const crypto = require('crypto'); // Génération noms uniques
 const fs     = require('fs');      // Lecture de l'en-tête des fichiers reçus
+const { supprimerFichiersRecus } = require('../utils/fichiersRecus'); // Suppression attendue des fichiers refusés
 const { TAILLE_MAX_DOCUMENT, TAILLE_MAX_PHOTO, TAILLE_MAX_AVATAR } = require('../config/limites'); // Source unique
 
 // Types de fichiers autorisés selon la catégorie
@@ -127,7 +128,7 @@ const detecterTypeReel = (cheminFichier) => {
 // Middleware à placer APRÈS multer : refuse la requête si un fichier n'est
 // pas réellement un PDF / JPG / PNG, ou si son contenu ne correspond pas au
 // type annoncé. Tous les fichiers reçus sont alors supprimés.
-const verifierContenuFichiers = (req, res, next) => {
+const verifierContenuFichiers = async (req, res, next) => {
   const fichiers = req.files || (req.file ? [req.file] : []);
   for (const f of fichiers) {
     let typeReel = null;
@@ -135,7 +136,7 @@ const verifierContenuFichiers = (req, res, next) => {
     // JPEG annoncé "image/jpg" par certains navigateurs : on l'accepte comme image/jpeg
     const annonce = f.mimetype === 'image/jpg' ? 'image/jpeg' : f.mimetype;
     if (!typeReel || typeReel !== annonce) {
-      fichiers.forEach(x => fs.unlink(x.path, () => {}));
+      await supprimerFichiersRecus(fichiers); // Suppression terminée AVANT la réponse
       return res.status(400).json({
         success: false,
         message: `« ${f.originalname} » n'est pas un vrai fichier PDF, JPG ou PNG`

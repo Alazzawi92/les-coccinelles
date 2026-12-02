@@ -9,7 +9,7 @@ const GalerieAlbum = sequelize.define('GalerieAlbum', {
   couverture:      { type: DataTypes.STRING(255) },
   visible_parents: { type: DataTypes.BOOLEAN, defaultValue: true },
   visible_public:  { type: DataTypes.BOOLEAN, defaultValue: false },
-  cree_par:        { type: DataTypes.INTEGER, allowNull: false }
+  cree_par:        { type: DataTypes.INTEGER, allowNull: true }  // NULL si le compte du créateur a été supprimé (migration 011)
 }, {
   tableName:  'galerie_albums',
   timestamps: true,

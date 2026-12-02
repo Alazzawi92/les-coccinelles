@@ -3,7 +3,8 @@ const bcrypt  = require('bcryptjs');
 const crypto  = require('crypto');
 const path    = require('path');
 const fs      = require('fs');
-const { User } = require('../models');
+const { Op } = require('sequelize');
+const { User, Message, Document } = require('../models');
 const { succes, erreur, cree } = require('../utils/response');
 const { envoyerCompteActive, envoyerInvitationEquipe } = require('../services/mail.service');
 const { oublierAppareils } = require('../services/appareilsConfiance.service');
@@ -171,6 +172,9 @@ const toggleActif = async (req, res) => {
     const user = await User.findByPk(req.params.id);
     if (!user) return erreur(res, 'Utilisateur non trouvé', 404);
 
+    // Se désactiver soi-même couperait l'accès du seul super admin connecté
+    if (user.id === req.user.id) return erreur(res, 'Impossible de désactiver votre propre compte', 400);
+
     const activation = !user.actif;
 
     // Un compte parent ne peut être activé qu'une fois l'email confirmé
@@ -197,9 +201,25 @@ const toggleActif = async (req, res) => {
   }
 };
 
-// DELETE /api/users/:id — Supprimer un compte
-// super_admin : peut supprimer tout le monde (sauf lui-même)
-// admin       : peut supprimer uniquement les parents
+// Historique d'un compte de l'équipe qui disparaîtrait avec lui (ON DELETE
+// CASCADE) : messages échangés avec les familles et documents déposés.
+// Les contenus dont il est seulement l'AUTEUR (suivis, émargements,
+// actualités, menus, albums, photos) sont conservés en base (SET NULL,
+// migration 011) : ils ne bloquent pas la suppression.
+const historiqueEquipe = async (userId) => {
+  const [messages, documents] = await Promise.all([
+    Message.count({ where: { [Op.or]: [{ expediteur_id: userId }, { destinataire_id: userId }] } }),
+    Document.count({ where: { user_id: userId } })
+  ]);
+  return { messages, documents };
+};
+
+// DELETE /api/users/:id — Supprimer un compte (route réservée au super admin)
+//  - parent : compte, données et fichiers (RGPD), comme « Supprimer mon compte »
+//  - équipe : le compte seul. Ses contenus d'auteur restent (auteur = NULL).
+//    S'il a échangé des messages ou déposé des documents, la suppression les
+//    effacerait : elle est refusée (409) et il faut DÉSACTIVER le compte
+//    (PUT /api/users/:id/activer), ce qui coupe l'accès sans rien perdre.
 const supprimerUser = async (req, res) => {
   try {
     const user = await User.findByPk(req.params.id);
@@ -208,15 +228,26 @@ const supprimerUser = async (req, res) => {
     if (user.id === req.user.id)
       return erreur(res, 'Impossible de supprimer votre propre compte', 400);
 
-    // Un admin simple ne peut pas supprimer un autre admin ou super_admin
-    if (req.user.role === 'admin' && user.role !== 'parent')
-      return erreur(res, 'Vous n\'êtes pas autorisé à supprimer ce compte', 403);
+    if (user.role === 'parent') {
+      await supprimerCompteEtDonnees(user); // Toutes ses données ET ses fichiers (RGPD)
+      return succes(res, null, 'Compte supprimé');
+    }
 
-    // Parent : toutes ses données ET ses fichiers (RGPD) ; équipe : le compte seul
-    if (user.role === 'parent') await supprimerCompteEtDonnees(user);
-    else await user.destroy();
+    // Compte de l'équipe : jamais de perte silencieuse de l'historique
+    const historique = await historiqueEquipe(user.id);
+    if (historique.messages > 0 || historique.documents > 0) {
+      return res.status(409).json({
+        success: false,
+        code:    'HISTORIQUE_A_CONSERVER',
+        message: `Ce compte a un historique (${historique.messages} message(s), ${historique.documents} document(s)) qui serait effacé. Désactivez-le plutôt : il ne pourra plus se connecter et l'historique sera conservé.`,
+        data:    historique
+      });
+    }
+
+    await user.destroy(); // Contenus rédigés conservés (auteur remis à NULL par la base)
     return succes(res, null, 'Compte supprimé');
   } catch (err) {
+    console.error('Erreur suppression compte :', err.message);
     return erreur(res, 'Erreur lors de la suppression');
   }
 };

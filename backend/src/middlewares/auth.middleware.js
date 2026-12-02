@@ -42,9 +42,13 @@ const verifierToken = async (req, res, next) => {
     req.user = user; // Attacher l'utilisateur à la requête pour les prochains middlewares
     next();          // Passer au middleware suivant
   } catch (err) {
-    // Token invalide ou expiré
-    return res.status(403).json({
+    // Token invalide ou expiré : 401 (authentification à refaire, RFC 9110),
+    // et non 403 (authentifié mais droits insuffisants) — anomalie AN-11.
+    // Le code JETON_INVALIDE est le SEUL cas où le navigateur tente de
+    // renouveler la session (intercepteur Axios, frontend-web/src/services/api.js).
+    return res.status(401).json({
       success: false,
+      code:    'JETON_INVALIDE',
       message: 'Token invalide ou expiré'
     });
   }

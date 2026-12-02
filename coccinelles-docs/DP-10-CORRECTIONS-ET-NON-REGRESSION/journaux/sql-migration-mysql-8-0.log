@@ -1,0 +1,83 @@
+### mysql:8.0 — 8.0.46
+## 0. Base existante = structure réelle de la base Docker (MPD.sql, collation utf8mb4_0900_ai_ci)
+Collations avant : utf8mb4_0900_ai_ci,utf8mb4_unicode_ci
+## 1. Données fictives : admin 5 auteur d'un suivi, d'un émargement, d'une actualité, d'un menu, d'un album + photo
+## 2. Contrôles préalables (doivent renvoyer 0)
+absences incohérentes	0
+fermetures incohérentes	0
+emails en double	0
+## 3. migrer.js sans --base (doit être refusé)
+Refusé : ajoutez --base=coccinelles_db pour confirmer la base visée (dp10-mig-mysql-8-0).
+code retour : 2
+## 4. migrer.js etat (avant)
+001_connexion_google.sql                 à appliquer
+002_biberons_detail.sql                  à appliquer
+003_selles_detail.sql                    à appliquer
+004_notifications_code.sql               à appliquer
+005_parametres.sql                       à appliquer
+006_deux_facteurs.sql                    à appliquer
+007_menus_allergenes.sql                 à appliquer
+008_presentation_contenus.sql            à appliquer
+009_appareils_confiance.sql              à appliquer
+010_suppression_compte.sql               à appliquer
+011_integrite_donnees_equipe.sql         à appliquer
+012_collation_unicode.sql                à appliquer
+## 5. migrer.js reference 010
+001_connexion_google.sql : enregistrée comme appliquée (non exécutée)
+002_biberons_detail.sql : enregistrée comme appliquée (non exécutée)
+003_selles_detail.sql : enregistrée comme appliquée (non exécutée)
+004_notifications_code.sql : enregistrée comme appliquée (non exécutée)
+005_parametres.sql : enregistrée comme appliquée (non exécutée)
+006_deux_facteurs.sql : enregistrée comme appliquée (non exécutée)
+007_menus_allergenes.sql : enregistrée comme appliquée (non exécutée)
+008_presentation_contenus.sql : enregistrée comme appliquée (non exécutée)
+009_appareils_confiance.sql : enregistrée comme appliquée (non exécutée)
+010_suppression_compte.sql : enregistrée comme appliquée (non exécutée)
+## 6. migrer.js appliquer --simulation
+Exécution de 011_integrite_donnees_equipe.sql (simulation : rien n'est exécuté)
+Exécution de 012_collation_unicode.sql (simulation : rien n'est exécuté)
+Base à jour.
+## 7. migrer.js appliquer
+Exécution de 011_integrite_donnees_equipe.sql
+  ✔ 011_integrite_donnees_equipe.sql terminée
+Exécution de 012_collation_unicode.sql
+  ✔ 012_collation_unicode.sql terminée
+Base à jour.
+code retour : 0
+## 8. migrer.js etat (après)
+001_connexion_google.sql                 terminee
+002_biberons_detail.sql                  terminee
+003_selles_detail.sql                    terminee
+004_notifications_code.sql               terminee
+005_parametres.sql                       terminee
+006_deux_facteurs.sql                    terminee
+007_menus_allergenes.sql                 terminee
+008_presentation_contenus.sql            terminee
+009_appareils_confiance.sql              terminee
+010_suppression_compte.sql               terminee
+011_integrite_donnees_equipe.sql         terminee
+012_collation_unicode.sql                terminee
+## 9. Relance (aucune migration ne doit être rejouée)
+Base à jour.
+## 10. Interruption simulée de 011 (statut remis à en_cours) puis reprise
+Reprise de 011_integrite_donnees_equipe.sql
+  ✔ 011_integrite_donnees_equipe.sql terminée
+Base à jour.
+## 11. Interruption simulée d'une migration NON idempotente (004) : doit s'arrêter
+Migration arrêtée : 004_notifications_code.sql a été interrompue et n'est pas relançable : vérifier la base à la main, puis la marquer terminée
+code retour : 1
+## 12. Fichier d'une migration terminée modifié : doit s'arrêter
+Migration arrêtée : 012_collation_unicode.sql a été modifiée depuis son exécution : vérification manuelle requise
+code retour : 1
+Collations après : utf8mb4_unicode_ci ; base : utf8mb4_unicode_ci
+## 13. Suppression du compte admin 5 (DELETE SQL direct) : données conservées ?
+suivi	1	1
+emargement	1	1
+actualite	1	1
+menu	1	1
+album	1	1
+photo	1	1
+## 14. CHECK actif après migration
+ERROR 3819 (HY000) at line 1: Check constraint 'chk_absences_dates' is violated.
+## 15. Comparaison de structure : base migrée ↔ installation neuve (schema.sql)
+STRUCTURES IDENTIQUES (colonnes, types, NULL, FK + règles ON DELETE, index uniques)

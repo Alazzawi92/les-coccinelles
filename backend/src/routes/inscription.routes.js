@@ -6,7 +6,7 @@ const { verifierToken }      = require('../middlewares/auth.middleware');
 const { verifierRole }       = require('../middlewares/role.middleware');
 const { verifierCreationComptesOuverte } = require('../middlewares/parametres.middleware');
 const { uploadDocument, verifierContenuFichiers } = require('../middlewares/upload.middleware');
-const { validerCreationInscription } = require('../validators/inscription.validator');
+const { validerCreationInscription, validerAjoutPieces, validerStatut } = require('../validators/inscription.validator');
 const inscriptionController  = require('../controllers/inscriptionController');
 
 // Pièces justificatives : stockage PRIVÉ (hors dossier public servi en statique)
@@ -39,11 +39,12 @@ router.get('/:id',                 verifierToken, inscriptionController.getInscr
 router.put('/:id',                 verifierToken, inscriptionController.modifier);
 
 // PATCH /api/inscriptions/:id/statut — Changer le statut (admin)
-router.patch('/:id/statut',        verifierToken, verifierRole('super_admin'), inscriptionController.changerStatut);
+// Statut validé AVANT le contrôleur : valeur inconnue → 400 (anomalie AN-06)
+router.patch('/:id/statut',        verifierToken, verifierRole('super_admin'), validerStatut, inscriptionController.changerStatut);
 
 // POST /api/inscriptions/:id/documents — Uploader des pièces justificatives
 router.post('/:id/documents',      verifierToken, dossierJustificatifs, uploadDocument.array('fichiers', 20),
-  verifierContenuFichiers, inscriptionController.ajouterDocuments);
+  verifierContenuFichiers, validerAjoutPieces, inscriptionController.ajouterDocuments); // Libellés et noms ≤ 255 (AN-03)
 
 // GET /api/inscriptions/:id/documents/:docId/fichier — Lire une pièce (parent propriétaire ou admin)
 router.get('/:id/documents/:docId/fichier', verifierToken, inscriptionController.lireDocument);

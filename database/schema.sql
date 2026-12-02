@@ -1,6 +1,9 @@
 -- ============================================================
 -- SCHÉMA BASE DE DONNÉES — LES COCCINELLES
--- Plateforme web pour crèche | 20 tables
+-- Plateforme web pour crèche | 24 tables métier + 1 table technique (schema_migrations)
+-- INSTALLATION INITIALE uniquement (base vide). Pour une base existante :
+-- appliquer les migrations de database/migrations/ (voir backend/scripts/migrer.js).
+-- Moteurs vérifiés : MySQL 8.0 et MariaDB 10.11 / 11.4 (collation utf8mb4_unicode_ci).
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS coccinelles_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -29,7 +32,7 @@ CREATE TABLE IF NOT EXISTS users (
   updated_at     DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_users_email (email),
   INDEX idx_users_role  (role)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── TABLE 2 : enfants ────────────────────────────────────────
 -- Enfants inscrits ou en liste d'attente à la crèche
@@ -52,7 +55,7 @@ CREATE TABLE IF NOT EXISTS enfants (
   updated_at     DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   INDEX idx_enfants_user (user_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── TABLE 3 : inscriptions ───────────────────────────────────
 -- Dossiers d'inscription des enfants à la crèche
@@ -83,7 +86,7 @@ CREATE TABLE IF NOT EXISTS inscriptions (
   FOREIGN KEY (traite_par) REFERENCES users(id)   ON DELETE SET NULL,
   INDEX idx_inscriptions_statut (statut),
   INDEX idx_inscriptions_user   (user_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── TABLE 4 : absences ───────────────────────────────────────
 -- Déclarations d'absences des enfants
@@ -105,8 +108,9 @@ CREATE TABLE IF NOT EXISTS absences (
   FOREIGN KEY (user_id)    REFERENCES users(id)   ON DELETE CASCADE,
   FOREIGN KEY (valide_par) REFERENCES users(id)   ON DELETE SET NULL,
   INDEX idx_absences_enfant (enfant_id),
-  INDEX idx_absences_statut (statut)
-);
+  INDEX idx_absences_statut (statut),
+  CONSTRAINT chk_absences_dates CHECK (date_fin >= date_debut) -- Fin jamais avant le début (migration 011)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── TABLE 5 : suivi_quotidien ────────────────────────────────
 -- Suivi journalier des enfants (repas, sieste, activités)
@@ -132,14 +136,14 @@ CREATE TABLE IF NOT EXISTS suivi_quotidien (
   selles_details JSON,                                    -- Tableau [{heure, type}] : normale | molle | liquide
   temperature    DECIMAL(4,1),                            -- Température si fièvre (ex: 38.5)
   note_generale  TEXT,                                    -- Message général pour les parents
-  redige_par     INT NOT NULL,                            -- Puéricultrice / admin auteur
+  redige_par     INT NULL,                                -- Puéricultrice / admin auteur (NULL si compte supprimé)
   created_at     DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at     DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (enfant_id)  REFERENCES enfants(id) ON DELETE CASCADE,
-  FOREIGN KEY (redige_par) REFERENCES users(id)   ON DELETE CASCADE,
+  CONSTRAINT fk_suivi_redige_par FOREIGN KEY (redige_par) REFERENCES users(id) ON DELETE SET NULL, -- Le suivi de l'enfant est conservé
   UNIQUE KEY unique_suivi (enfant_id, date_suivi),        -- 1 suivi par enfant par jour
   INDEX idx_suivi_date (date_suivi)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── TABLE 6 : emargements ───────────────────────────────────
 -- Pointages journaliers des enfants (heure d'arrivée et de départ)
@@ -149,15 +153,15 @@ CREATE TABLE IF NOT EXISTS emargements (
   date_presence   DATE NOT NULL,                           -- Date de présence
   heure_arrivee   TIME,                                    -- Heure d'arrivée à la crèche
   heure_depart    TIME,                                    -- Heure de départ de la crèche
-  signe_par       INT NOT NULL,                            -- Admin / puéricultrice qui a pointé
+  signe_par       INT NULL,                                -- Admin / puéricultrice qui a pointé (NULL si compte supprimé)
   note            TEXT,                                    -- Remarque optionnelle
   created_at      DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at      DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (enfant_id) REFERENCES enfants(id) ON DELETE CASCADE,
-  FOREIGN KEY (signe_par) REFERENCES users(id)   ON DELETE CASCADE,
+  CONSTRAINT fk_emargements_signe_par FOREIGN KEY (signe_par) REFERENCES users(id) ON DELETE SET NULL, -- La présence est conservée
   UNIQUE KEY unique_emargement (enfant_id, date_presence), -- 1 pointage par enfant par jour
   INDEX idx_emargements_date (date_presence)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── TABLE 7 : documents ─────────────────────────────────────
 -- Documents uploadés par les parents ou l'admin
@@ -184,7 +188,7 @@ CREATE TABLE IF NOT EXISTS documents (
   FOREIGN KEY (inscription_id) REFERENCES inscriptions(id) ON DELETE SET NULL,
   INDEX idx_documents_user   (user_id),
   INDEX idx_documents_enfant (enfant_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── TABLE 8 : inscription_documents ────────────────────────
 -- Pièces justificatives uploadées pour un dossier d'inscription
@@ -218,9 +222,9 @@ CREATE TABLE IF NOT EXISTS messages (
   FOREIGN KEY (parent_id)       REFERENCES messages(id) ON DELETE SET NULL,
   INDEX idx_messages_destinataire (destinataire_id),
   INDEX idx_messages_expediteur   (expediteur_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── TABLE 8 : actualites ────────────────────────────────────
+-- ── TABLE 10 : actualites ────────────────────────────────────
 -- Actualités publiées sur le site public
 CREATE TABLE IF NOT EXISTS actualites (
   id                INT AUTO_INCREMENT PRIMARY KEY,
@@ -230,14 +234,14 @@ CREATE TABLE IF NOT EXISTS actualites (
   image             VARCHAR(255),                         -- Chemin vers l'image principale
   publie            BOOLEAN DEFAULT FALSE,                -- Visible sur le site public
   date_publication  DATETIME,                             -- Date de publication souhaitée
-  auteur_id         INT NOT NULL,                         -- Admin auteur
+  auteur_id         INT NULL,                             -- Admin auteur (NULL si compte supprimé)
   created_at        DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at        DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (auteur_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_actualites_auteur FOREIGN KEY (auteur_id) REFERENCES users(id) ON DELETE SET NULL,
   INDEX idx_actualites_publie (publie)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── TABLE 9 : menus ─────────────────────────────────────────
+-- ── TABLE 11 : menus ─────────────────────────────────────────
 -- Menus de la semaine publiés sur le site
 CREATE TABLE IF NOT EXISTS menus (
   id               INT AUTO_INCREMENT PRIMARY KEY,
@@ -258,15 +262,15 @@ CREATE TABLE IF NOT EXISTS menus (
   jeudi_allergenes    VARCHAR(255),
   vendredi_allergenes VARCHAR(255),
   publie           BOOLEAN DEFAULT FALSE,                 -- Visible sur le site
-  redige_par       INT NOT NULL,                          -- Admin auteur
+  redige_par       INT NULL,                              -- Admin auteur (NULL si compte supprimé)
   created_at       DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at       DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (redige_par) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_menus_redige_par FOREIGN KEY (redige_par) REFERENCES users(id) ON DELETE SET NULL,
   UNIQUE KEY unique_semaine (semaine_debut),              -- 1 menu par semaine
   INDEX idx_menus_publie (publie)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── TABLE 10 : notifications ────────────────────────────────
+-- ── TABLE 12 : notifications ────────────────────────────────
 -- Notifications système envoyées aux utilisateurs
 CREATE TABLE IF NOT EXISTS notifications (
   id          INT AUTO_INCREMENT PRIMARY KEY,
@@ -274,8 +278,6 @@ CREATE TABLE IF NOT EXISTS notifications (
   titre       VARCHAR(255) NOT NULL,                      -- Titre court
   message     TEXT NOT NULL,                              -- Contenu complet
   type        ENUM(
-  code           VARCHAR(60),                             -- Clé de traduction (notifications.<code>)
-  params         JSON,                                    -- Valeurs du texte traduit
                 'info',                                   -- Information générale
                 'inscription',                            -- Changement statut inscription
                 'message',                                -- Nouveau message reçu
@@ -283,15 +285,17 @@ CREATE TABLE IF NOT EXISTS notifications (
                 'document',                               -- Nouveau document disponible
                 'alerte'                                  -- Alerte importante
               ) DEFAULT 'info',
+  code        VARCHAR(60),                                -- Clé de traduction (notifications.<code>), migration 004
+  params      JSON,                                       -- Valeurs du texte traduit, migration 004
   lue         BOOLEAN DEFAULT FALSE,                      -- Notification lue ou non
   lien        VARCHAR(255),                               -- Lien vers la page concernée
   created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   INDEX idx_notifications_user (user_id),
   INDEX idx_notifications_lue  (lue)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── TABLE 11 : galerie_albums ───────────────────────────────
+-- ── TABLE 13 : galerie_albums ───────────────────────────────
 -- Albums photos de la crèche
 CREATE TABLE IF NOT EXISTS galerie_albums (
   id               INT AUTO_INCREMENT PRIMARY KEY,
@@ -300,13 +304,13 @@ CREATE TABLE IF NOT EXISTS galerie_albums (
   couverture       VARCHAR(255),                          -- Photo de couverture (chemin)
   visible_parents  BOOLEAN DEFAULT TRUE,                  -- Visible dans l'espace parents
   visible_public   BOOLEAN DEFAULT FALSE,                 -- Visible sur le site public
-  cree_par         INT NOT NULL,                          -- Admin créateur
+  cree_par         INT NULL,                              -- Admin créateur (NULL si compte supprimé)
   created_at       DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at       DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (cree_par) REFERENCES users(id) ON DELETE CASCADE
-);
+  CONSTRAINT fk_albums_cree_par FOREIGN KEY (cree_par) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── TABLE 12 : galerie_photos ───────────────────────────────
+-- ── TABLE 14 : galerie_photos ───────────────────────────────
 -- Photos dans les albums
 CREATE TABLE IF NOT EXISTS galerie_photos (
   id                INT AUTO_INCREMENT PRIMARY KEY,
@@ -315,14 +319,14 @@ CREATE TABLE IF NOT EXISTS galerie_photos (
   chemin_web        VARCHAR(500) NOT NULL,                -- Version optimisée pour le web
   chemin_miniature  VARCHAR(500) NOT NULL,                -- Miniature (thumbnail)
   legende           TEXT,                                 -- Légende optionnelle
-  cree_par          INT NOT NULL,                         -- Admin qui a uploadé la photo
+  cree_par          INT NULL,                             -- Admin qui a uploadé la photo (NULL si compte supprimé)
   created_at        DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (album_id) REFERENCES galerie_albums(id) ON DELETE CASCADE,
-  FOREIGN KEY (cree_par) REFERENCES users(id)          ON DELETE CASCADE,
+  CONSTRAINT fk_photos_cree_par FOREIGN KEY (cree_par) REFERENCES users(id) ON DELETE SET NULL,
   INDEX idx_photos_album (album_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── TABLE 13 : photo_enfants (table pivot) ──────────────────
+-- ── TABLE 15 : photo_enfants (table pivot) ──────────────────
 -- Associe les enfants aux photos (qui est sur quelle photo)
 CREATE TABLE IF NOT EXISTS photo_enfants (
   photo_id   INT NOT NULL,                                -- Référence à la photo
@@ -330,9 +334,9 @@ CREATE TABLE IF NOT EXISTS photo_enfants (
   PRIMARY KEY (photo_id, enfant_id),                      -- Clé composite unique
   FOREIGN KEY (photo_id)  REFERENCES galerie_photos(id) ON DELETE CASCADE,
   FOREIGN KEY (enfant_id) REFERENCES enfants(id)        ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── TABLE 14 : consentements_photo ──────────────────────────
+-- ── TABLE 16 : consentements_photo ──────────────────────────
 -- Consentements RGPD pour la publication des photos des enfants
 CREATE TABLE IF NOT EXISTS consentements_photo (
   id                  INT AUTO_INCREMENT PRIMARY KEY,
@@ -345,9 +349,9 @@ CREATE TABLE IF NOT EXISTS consentements_photo (
   updated_at          DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (enfant_id) REFERENCES enfants(id) ON DELETE CASCADE,
   FOREIGN KEY (user_id)   REFERENCES users(id)   ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── TABLE 15 : cms_pages ────────────────────────────────────
+-- ── TABLE 17 : cms_pages ────────────────────────────────────
 -- Pages dynamiques gérées par l'admin (CMS simple)
 CREATE TABLE IF NOT EXISTS cms_pages (
   id               INT AUTO_INCREMENT PRIMARY KEY,
@@ -360,9 +364,9 @@ CREATE TABLE IF NOT EXISTS cms_pages (
   created_at       DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at       DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (modifie_par) REFERENCES users(id) ON DELETE SET NULL
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── TABLE 15 : equipe_membres ────────────────────────────────
+-- ── TABLE 18 : equipe_membres ────────────────────────────────
 -- Membres de l'équipe affichés sur le site public
 CREATE TABLE IF NOT EXISTS equipe_membres (
   id          INT AUTO_INCREMENT PRIMARY KEY,
@@ -375,9 +379,9 @@ CREATE TABLE IF NOT EXISTS equipe_membres (
   created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at  DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_equipe_actif (actif)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── TABLE 18 : deux_facteurs ─────────────────────────────────
+-- ── TABLE 19 : deux_facteurs ─────────────────────────────────
 -- Code de connexion envoyé par email, à part de users pour ne jamais être exposé
 CREATE TABLE IF NOT EXISTS deux_facteurs (
   user_id        INT PRIMARY KEY,                       -- Compte concerné
@@ -389,9 +393,9 @@ CREATE TABLE IF NOT EXISTS deux_facteurs (
   created_at    DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at     DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── TABLE 17 : parametres ───────────────────────────────────
+-- ── TABLE 20 : parametres ───────────────────────────────────
 -- Réglages du site modifiables par le super admin (Admin → Paramètres) :
 -- ouverture de l'espace parents et de la création de comptes ('1' / '0')
 CREATE TABLE IF NOT EXISTS parametres (
@@ -400,7 +404,7 @@ CREATE TABLE IF NOT EXISTS parametres (
   modifie_par INT,                                      -- Dernier super admin à l'avoir changé
   updated_at  DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (modifie_par) REFERENCES users(id) ON DELETE SET NULL
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- INSERT IGNORE : relancer la migration ne réinitialise pas les réglages
 INSERT IGNORE INTO parametres (cle, valeur) VALUES
@@ -419,7 +423,7 @@ CREATE TABLE IF NOT EXISTS documents_publics (
   ordre         INT NOT NULL DEFAULT 0,                 -- Ordre d'affichage
   created_at    DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at    DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── TABLE 22 : fermetures ──────────────────────────────────
 -- Calendrier des fermetures (page Présentation)
@@ -430,8 +434,9 @@ CREATE TABLE IF NOT EXISTS fermetures (
   motif       VARCHAR(150) NOT NULL,                    -- Ex : « Vacances de Noël », « Pont de l'Ascension »
   created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at  DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  INDEX idx_fermetures_fin (date_fin)                   -- Liste publique : fermetures à venir
-);
+  INDEX idx_fermetures_fin (date_fin),                  -- Liste publique : fermetures à venir
+  CONSTRAINT chk_fermetures_dates CHECK (date_fin >= date_debut) -- Fin jamais avant le début (migration 011)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── TABLE 23 : partenaires ─────────────────────────────────
 -- Partenaires de la crèche : nom, logo, lien (page Présentation)
@@ -444,7 +449,7 @@ CREATE TABLE IF NOT EXISTS partenaires (
   ordre       INT NOT NULL DEFAULT 0,                   -- Ordre d'affichage
   created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at  DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── TABLE 24 : appareils_confiance ─────────────────────────
 -- « Faire confiance à cet appareil » : plus de code email pendant 30 jours
@@ -458,11 +463,37 @@ CREATE TABLE IF NOT EXISTS appareils_confiance (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   UNIQUE KEY unique_cle (cle_empreinte),
   INDEX idx_appareils_user (user_id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ── TABLE TECHNIQUE : schema_migrations ────────────────────
+-- Migrations appliquées sur cette base (hors des 24 tables métier).
+-- Une installation neuve contient déjà toutes les migrations ci-dessous :
+-- elles sont donc enregistrées comme « terminee » pour ne jamais être rejouées.
+CREATE TABLE IF NOT EXISTS schema_migrations (
+  version      VARCHAR(100) PRIMARY KEY,                -- Nom du fichier (ex : 011_integrite_donnees_equipe.sql)
+  statut       ENUM('en_cours','terminee') NOT NULL DEFAULT 'en_cours', -- en_cours = en cours ou interrompue
+  debut_le     DATETIME DEFAULT CURRENT_TIMESTAMP,      -- Début de l'exécution
+  fin_le       DATETIME NULL,                           -- Fin de l'exécution (NULL si interrompue)
+  empreinte    CHAR(64) NULL                            -- SHA-256 du fichier exécuté (NULL si enregistrée par le schéma)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT IGNORE INTO schema_migrations (version, statut, fin_le) VALUES
+('001_connexion_google.sql',          'terminee', NOW()),
+('002_biberons_detail.sql',           'terminee', NOW()),
+('003_selles_detail.sql',             'terminee', NOW()),
+('004_notifications_code.sql',        'terminee', NOW()),
+('005_parametres.sql',                'terminee', NOW()),
+('006_deux_facteurs.sql',             'terminee', NOW()),
+('007_menus_allergenes.sql',          'terminee', NOW()),
+('008_presentation_contenus.sql',     'terminee', NOW()),
+('009_appareils_confiance.sql',       'terminee', NOW()),
+('010_suppression_compte.sql',        'terminee', NOW()),
+('011_integrite_donnees_equipe.sql',  'terminee', NOW()),
+('012_collation_unicode.sql',         'terminee', NOW());
 
 -- ── DONNÉES INITIALES ────────────────────────────────────────
 -- Pages CMS de base (contenu modifiable via l'admin)
-INSERT INTO cms_pages (slug, titre, meta_description) VALUES
+INSERT IGNORE INTO cms_pages (slug, titre, meta_description) VALUES
 ('accueil',           'Accueil',                      'Bienvenue à la crèche Les Coccinelles de Puilboreau'),
 ('presentation',      'Présentation de la crèche',    'Découvrez notre crèche Les Coccinelles à Puilboreau'),
 ('equipe',            'Notre équipe',                 'L''équipe éducative de la crèche Les Coccinelles'),

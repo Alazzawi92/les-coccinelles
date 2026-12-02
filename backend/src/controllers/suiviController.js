@@ -1,6 +1,7 @@
 // Contrôleur suivi quotidien — Les Coccinelles
 const { SuiviQuotidien, Enfant } = require('../models');
 const { succes, erreur, cree }   = require('../utils/response');
+const { choisirChamps } = require('../utils/champsAutorises'); // Liste blanche (AN-10)
 
 // ── Biberons : un élément par biberon { heure: 'HH:MM' | null, ml: 0..400 } ──
 const BIBERON_ML_MAX  = 400;
@@ -128,10 +129,15 @@ const getSuiviDuJour = async (req, res) => {
   } catch (err) { return erreur(res, 'Erreur lors de la récupération'); }
 };
 
+// Champs saisis par l'équipe. biberon_nb, biberon_ml, selles, selles_nb sont
+// recalculés par le serveur (appliquerListes) ; redige_par = compte connecté.
+const CHAMPS_SUIVI = ['repas_matin', 'repas_midi', 'repas_gouter', 'repas_note', 'sieste_debut', 'sieste_fin',
+  'sieste_note', 'siestes', 'activites', 'humeur', 'biberons', 'selles_details', 'temperature', 'note_generale'];
+
 // POST /api/suivi — Créer un suivi (admin)
 const creer = async (req, res) => {
   try {
-    const donnees = { ...req.body, redige_par: req.user.id };
+    const donnees = { ...choisirChamps(req.body, ['enfant_id', 'date_suivi', ...CHAMPS_SUIVI]), redige_par: req.user.id };
     const erreurListes = appliquerListes(donnees);
     if (erreurListes) return erreur(res, erreurListes, 400);
     const suivi = await SuiviQuotidien.create(donnees);
@@ -147,8 +153,8 @@ const modifier = async (req, res) => {
   try {
     const suivi = await SuiviQuotidien.findByPk(req.params.id);
     if (!suivi) return erreur(res, 'Suivi non trouvé', 404);
-    const donnees = { ...req.body };
-    delete donnees.redige_par;  // L'auteur d'origine ne change pas
+    // L'enfant, la date et l'auteur d'origine ne changent pas
+    const donnees = choisirChamps(req.body, CHAMPS_SUIVI);
     const erreurListes = appliquerListes(donnees);
     if (erreurListes) return erreur(res, erreurListes, 400);
     await suivi.update(donnees);

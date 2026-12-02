@@ -13,6 +13,7 @@ const {
 } = require('../models');
 const { creerNotification } = require('../services/notification.service');
 const { succes, erreur, cree } = require('../utils/response');
+const { choisirChamps } = require('../utils/champsAutorises'); // Liste blanche (AN-10)
 
 // ── CONSENTEMENT : RÈGLE COMMUNE ────────────────────────────────────
 
@@ -77,9 +78,12 @@ const listerAlbums = async (req, res) => {
   }
 };
 
+// Champs d'un album saisis par le super admin (jamais id, cree_par)
+const CHAMPS_ALBUM = ['titre', 'description', 'couverture', 'visible_parents', 'visible_public'];
+
 const creerAlbum = async (req, res) => {
   try {
-    const album = await GalerieAlbum.create({ ...req.body, cree_par: req.user.id });
+    const album = await GalerieAlbum.create({ ...choisirChamps(req.body, CHAMPS_ALBUM), cree_par: req.user.id });
     return cree(res, album, 'Album créé');
   } catch (err) { return erreur(res, 'Erreur lors de la création'); }
 };
@@ -141,7 +145,7 @@ const modifierAlbum = async (req, res) => {
   try {
     const album = await GalerieAlbum.findByPk(req.params.id);
     if (!album) return erreur(res, 'Album non trouvé', 404);
-    await album.update(req.body);
+    await album.update(choisirChamps(req.body, CHAMPS_ALBUM));
     return succes(res, album, 'Album mis à jour');
   } catch (err) { return erreur(res, 'Erreur lors de la mise à jour'); }
 };

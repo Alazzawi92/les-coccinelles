@@ -8,7 +8,9 @@ const Inscription = sequelize.define('Inscription', {
   user_id:              { type: DataTypes.INTEGER, allowNull: false },
   statut: {
     type: DataTypes.ENUM('en_attente', 'en_cours', 'incomplet', 'accepte', 'refuse', 'liste_attente'),
-    defaultValue: 'en_attente'
+    defaultValue: 'en_attente',
+    // Un ENUM Sequelize n'est pas contrôlé par validate() : liste explicite (constat A6 de DP-06)
+    validate: { isIn: [['en_attente', 'en_cours', 'incomplet', 'accepte', 'refuse', 'liste_attente']] }
   },
   date_debut_souhaitee: { type: DataTypes.DATEONLY },
   jours_souhaites:      { type: DataTypes.STRING(100) },

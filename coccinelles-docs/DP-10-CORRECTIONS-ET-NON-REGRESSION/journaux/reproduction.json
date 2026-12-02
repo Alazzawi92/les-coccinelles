@@ -1,0 +1,44 @@
+[
+  {
+    "id": "AN-08/statut-inconnu",
+    "attendu": "400, statut inchangé",
+    "obtenu": "500 — Erreur lors de la validation ; statut en base=en_attente",
+    "statut": "KO",
+    "date": "2026-11-27T10:24:20.218Z"
+  },
+  {
+    "id": "AN-08/statut-absent",
+    "attendu": "400, statut inchangé",
+    "obtenu": "200 — Absence undefined ; statut en base=en_attente",
+    "statut": "KO",
+    "date": "2026-11-27T10:24:20.338Z"
+  },
+  {
+    "id": "AN-05/partielle",
+    "attendu": "400, dates inchangées",
+    "obtenu": "200 — Absence mise à jour ; en base=2027-03-10 → 2027-03-01",
+    "statut": "KO",
+    "date": "2026-11-27T10:24:20.461Z"
+  },
+  {
+    "id": "AN-04/parent_id-autre-conversation",
+    "attendu": "403 ; la réponse n'apparaît pas dans la conversation de A",
+    "obtenu": "201 — Message envoyé ; message de B visible dans le fil de A=true",
+    "statut": "KO",
+    "date": "2026-11-27T10:24:20.493Z"
+  },
+  {
+    "id": "AN-04/destinataire-inexistant",
+    "attendu": "400 ou 403/404",
+    "obtenu": "500 — Erreur lors de l'envoi",
+    "statut": "KO",
+    "date": "2026-11-27T10:24:20.503Z"
+  },
+  {
+    "id": "AN-04/sujet-vide",
+    "attendu": "400",
+    "obtenu": "201 — Message envoyé",
+    "statut": "KO",
+    "date": "2026-11-27T10:24:20.514Z"
+  }
+]

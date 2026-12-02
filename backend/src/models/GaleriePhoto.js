@@ -9,7 +9,7 @@ const GaleriePhoto = sequelize.define('GaleriePhoto', {
   chemin_web:        { type: DataTypes.STRING(500), allowNull: false },
   chemin_miniature:  { type: DataTypes.STRING(500), allowNull: false },
   legende:           { type: DataTypes.TEXT },
-  cree_par:          { type: DataTypes.INTEGER, allowNull: false }
+  cree_par:          { type: DataTypes.INTEGER, allowNull: true }  // NULL si le compte a été supprimé (migration 011)
 }, {
   tableName:  'galerie_photos',
   timestamps: true,

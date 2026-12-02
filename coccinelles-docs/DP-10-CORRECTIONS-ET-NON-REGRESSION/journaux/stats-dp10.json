@@ -1,0 +1,16 @@
+{
+  "prevus": 55,
+  "executes": 52,
+  "ok": 52,
+  "ko": 0,
+  "nonExecutes": 3,
+  "taux": "100,0",
+  "verifs": 74,
+  "verifsOk": 74,
+  "nouveaux": 18,
+  "nouveauxOk": 18,
+  "sousNouveaux": 35,
+  "sousNouveauxOk": 35,
+  "premiere": "27/11 12:04:04",
+  "derniere": "27/11 12:11:04"
+}
