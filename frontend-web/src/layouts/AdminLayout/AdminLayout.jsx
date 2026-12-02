@@ -10,7 +10,7 @@
 //            Les pages admin s'insèrent via <Outlet />.
 // ============================================================
 
-import { Outlet, NavLink, Link } from 'react-router-dom';
+import { Outlet, NavLink, Link } from 'react-router';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import toast from 'react-hot-toast';

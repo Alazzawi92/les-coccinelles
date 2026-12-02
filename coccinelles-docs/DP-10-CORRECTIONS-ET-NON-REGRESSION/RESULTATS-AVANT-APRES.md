@@ -74,8 +74,20 @@ La campagne complète a été relancée le 02/12/2026 (12:33 → 12:40) sur le m
 
 Le seul KO est **T-SEC-12** : une alerte *high* a été publiée après le 27/11 pour React Router
 6.30.6 (ReDoS côté navigateur), et aucune version 6 n'est corrigée. Ce n'est pas une régression
-du code. Analyse et décision à prendre : `AUDIT-SECURITE-AVANT-APRES.md`, § 6. Journaux :
-`journaux/campagne-02-12.log`, `journaux/resultats-02-12.json`.
+du code. Analyse : `AUDIT-SECURITE-AVANT-APRES.md`, § 6. Journaux : `journaux/campagne-02-12.log`,
+`journaux/resultats-02-12.json`.
+
+**Résolution le même jour : passage à React Router 7.18.7**, puis nouvelle campagne complète
+(12:49 → 13:01) :
+
+| Indicateur | 02/12, React Router 6 | 02/12, React Router 7 |
+|---|---|---|
+| Plan de 55 cas : exécutés / réussis | 52 / 51 | **52 / 52 (100 %)** |
+| Nouveaux tests | 18 / 18 | **19 / 19** (T-NR-19 routage ajouté, 6 sous-tests) |
+| Vérifications élémentaires | 108 / 109 | **115 / 115** |
+| Vulnérabilités frontend (production) | 1 high, 4 moderate | **3 moderate** |
+
+Journaux : `journaux/campagne-02-12-v7.log`, `journaux/resultats-02-12-v7.json`.
 
 ## 7. Ce que ces chiffres ne disent pas
 

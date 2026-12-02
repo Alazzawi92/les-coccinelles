@@ -9,7 +9,7 @@
 //            sur /presentation, menus et actualités ont leurs pages.
 // ============================================================
 
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import usePageCMS from '../../../hooks/usePageCMS';

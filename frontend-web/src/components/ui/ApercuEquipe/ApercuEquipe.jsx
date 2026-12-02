@@ -9,7 +9,7 @@
 // PROPS    : limite (nombre, défaut 4) — membres affichés au maximum
 // ============================================================
 
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useTranslation, Trans } from 'react-i18next';
 import { BACKEND_URL } from '../../../services/api';
 import useMembresEquipe, { photoMembre } from '../../../hooks/useMembresEquipe';

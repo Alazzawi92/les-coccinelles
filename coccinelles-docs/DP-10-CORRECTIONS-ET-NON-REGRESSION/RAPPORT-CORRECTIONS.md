@@ -18,7 +18,7 @@
 | AN-04 | Communication entre parents (et fil de discussion d'une autre famille) | 🟠 Majeure | **Corrigée** | T-SEC-01, T-MET-08, T-NR-10 |
 | AN-05 | Modification d'une absence sans validation | 🟡 Moyenne | **Corrigée** | T-MET-05, T-NR-11 |
 | AN-06 | Statut d'inscription non validé (500) | 🟡 Moyenne | **Corrigée** | T-SEC-06, T-NR-12 |
-| AN-07 | Dépendances vulnérables | 🟡 Moyenne | **Corrigée pour critical/high** au 27/11 ; **au 02/12 : 1 *high* React Router publiée depuis**, sans correctif en v6 (décision à prendre, voir `AUDIT-SECURITE-AVANT-APRES.md` § 6) | T-SEC-12 |
+| AN-07 | Dépendances vulnérables | 🟡 Moyenne | **Corrigée** : 0 high / critical. Une alerte *high* React Router, publiée après le 27/11, a été résolue le 02/12 par le passage à React Router 7 (`AUDIT-SECURITE-AVANT-APRES.md` § 6) | T-SEC-12, T-NR-19 |
 | AN-08 | Statut de validation d'une absence non contrôlé | 🟡 Moyenne | **Confirmée puis corrigée** | Reproduction avant correction, T-NR-13 |
 | AN-09 | *Historique* — compteur 2FA | — | Non-régression **OK** (mécanisme non modifié) | T-AUTH-05 à 09, T-BD-09, T-NR-16 |
 | AN-10 | *Historique* — affectation de masse | — | Non-régression **OK** ; principe étendu à 5 autres contrôleurs | T-SEC-01, T-NR-14 |
@@ -341,6 +341,15 @@ traitée par `sharp` 0.35.5, T-SEC-05 et T-NR-03) fonctionnels.
 
 **Statut : corrigée pour les niveaux critical et high**, vulnérabilités *moderate* résiduelles
 analysées et non exploitables dans ce projet (voir audit).
+
+**Complément du 02/12/2026 : passage à React Router 7.** Le contrôle avant push a fait
+apparaître une nouvelle alerte *high* sur `react-router` 6.30.6 (ReDoS de `matchPath`), sans
+version 6 corrigée. Sur décision de la développeuse, `react-router-dom` 6 a été remplacé par
+`react-router` 7.18.7 : les imports de 31 fichiers changent de paquet, et les options
+`future` de `src/router/index.jsx` sont retirées, car leur comportement est le défaut en v7.
+Résultat : frontend à **3 moderate, 0 high**. Campagne complète : 109 / 109 OK. Nouveau test de
+routage T-NR-19 : 6 / 6 OK, sur 60 adresses visitées avec 4 profils.
+`CLAUDE.md`, `README.md` et `03-FRONTEND-WEB.md` indiquent désormais React Router 7.
 
 ---
 

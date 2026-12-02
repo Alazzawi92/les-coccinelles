@@ -644,3 +644,33 @@ correction AN-11, les 5 cas renvoient 401 et satisfont les deux versions.
 |---|---|---|---|---|---|---|
 | dockerignore | docker build -t dp10-verif-dockerignore backend/ ; docker run --rm dp10-verif-dockerignore ls -a /app | .env présent dans backend/ mais ABSENT de l'image ; ni uploads/ ni stockage/ ; nodemailer 10 et sharp 0.35 chargés | .env dans backend/=true ; éléments interdits dans /app=aucun ; versions [nodemailer sharp node]=10.6.1 0.35.5 v20.20.2 | — | **OK** | 27/11 12:11:04 |
 
+
+
+## 8. Contrôles du 02/12/2026 (avant push)
+
+| Passage | Heure | Code | Résultat |
+|---|---|---|---|
+| Contrôle avant push | 12:33 → 12:40 | Identique au 27/11 (React Router 6.30.6) | 108 / 109 : seul KO **T-SEC-12**, une alerte *high* React Router publiée après le 27/11 (`journaux/campagne-02-12.log`) |
+| Après passage à React Router 7.18.7 | 12:49 → 12:56 | 31 fichiers : import `react-router` ; options `future` retirées | **109 / 109 OK** (T-SEC-12 OK) |
+| Phase 11 — routage (nouveau test T-NR-19) | 12:57 → 13:01 | Idem | 1ʳᵉ exécution : 5 / 6, KO sur *redirections-visiteur* (critère du test erroné, voir ci-dessous) ; 2ᵉ exécution : **6 / 6 OK** |
+
+**T-NR-19 — Routage après passage à React Router 7** (`scripts/phase11-routes.mjs`, Chrome sans
+interface sur le build de production) :
+
+| Sous-test | Scénario | Attendu | Obtenu |
+|---|---|---|---|
+| pages-publiques | 15 routes publiques, visiteur non connecté | Adresse conservée, contenu affiché, aucune erreur JavaScript ni avertissement React Router | 15 / 15 conformes — **OK** |
+| redirections-visiteur | `/parent/tableau-de-bord`, `/admin/familles`, `/page-qui-n-existe-pas`, `/actualites/999999` | `/connexion`, `/connexion`, `/`, `/actualites` | Conforme, 0 erreur — **OK** |
+| navigation-par-lien | Clic sur « La crèche » (`NavLink`), puis retour arrière | `/presentation` sans rechargement, lien actif, retour à `/` | Conforme — **OK** |
+| role-parent | 10 pages parents + 2 routes de l'équipe | Pages affichées ; routes de l'équipe → `/parent/tableau-de-bord` | 12 / 12 — **OK** |
+| role-admin | 5 pages « Quotidien » + 2 routes super admin | Pages affichées ; routes super admin → `/admin/emargement` | 7 / 7 — **OK** |
+| role-super-admin | 21 pages d'administration + `/parent/suivi/1` | Toutes affichées sur leur adresse | 22 / 22 — **OK** |
+
+**Correction d'un critère (transparence).** La 1ʳᵉ version de *redirections-visiteur* attendait
+l'affichage d'une page pour une actualité inexistante. Or `Actualites.jsx` (l. 135, inchangé
+depuis `ed481f4`) renvoie volontairement vers la liste. Le critère a été aligné sur ce
+comportement prévu par le code, et non sur le résultat obtenu. Les deux exécutions figurent dans
+`journaux/campagne-02-12-v7.log`.
+
+**Bilan au 02/12/2026 :** plan historique 52 / 52 exécutés réussis (3 non exécutables) ; 19
+nouveaux tests sur 19 réussis ; **115 vérifications élémentaires sur 115**.

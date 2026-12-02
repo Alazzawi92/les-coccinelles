@@ -73,7 +73,11 @@ Pour chaque anomalie, j'ai cherché la cause technique plutôt que de corriger l
   Docker.
 - **Dépendances** : j'ai d'abord lancé `npm audit fix` **sans** `--force`, puis deux montées de
   version ciblées (`nodemailer` 10, `sharp` 0.35). J'ai refusé la « correction » qui ramenait
-  Sequelize en version 3. J'ai analysé une à une les vulnérabilités restantes.
+  Sequelize en version 3. J'ai analysé une à une les vulnérabilités restantes. Le 2 décembre,
+  avant le push, une nouvelle alerte élevée est apparue sur React Router 6, sans correctif en
+  version 6. J'ai migré vers React Router 7 : le projet activait déjà ses options de
+  compatibilité, donc seuls les imports ont changé. J'ai ajouté un test de routage dans le
+  navigateur (60 adresses visitées avec 4 profils : visiteur, parent, admin, super admin) avant de valider.
 
 ## 5. Comment j'ai exécuté les tests de non-régression
 
@@ -98,7 +102,7 @@ document `TESTS-NON-REGRESSION.md` garde la trace de ces passages successifs.
 |---|---|---|
 | Cas exécutés / réussis (plan de 55 cas) | 50 / 43 (86 %) | 52 / 52 (100 %) |
 | Échecs | 7 | 0 |
-| Nouveaux tests | — | 18 / 18 réussis (35 sous-tests) |
+| Nouveaux tests | — | 19 / 19 réussis (41 sous-tests, contrôle du 2 décembre) |
 | Installation sur base neuve | 11 tables sur 24 | 24 tables sur MySQL 8.0, MariaDB 11.4 et 10.11 |
 | Vulnérabilités critiques ou élevées (production) | 7 | 0 |
 | Scan ZAP passif local | non réalisé | 0 alerte élevée |

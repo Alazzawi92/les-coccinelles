@@ -16,7 +16,7 @@ Elle regroupe un site public, un espace parents sécurisé et un back-office adm
 
 | Couche | Technologie |
 |---|---|
-| Frontend | React 18, React Router 6, Axios, react-hook-form, react-quill |
+| Frontend | React 18, React Router 7, Axios, react-hook-form, react-quill |
 | Backend | Node.js, Express 4, Sequelize 6 |
 | Base de données | MySQL 8 |
 | Sécurité | JWT (access + refresh), bcryptjs, Helmet, express-rate-limit |

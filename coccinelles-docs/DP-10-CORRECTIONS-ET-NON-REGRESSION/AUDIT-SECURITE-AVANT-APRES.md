@@ -31,7 +31,7 @@
 | Projet | 26/11 (DP-07) | 27/11 avant correction | 27/11 après correction | 02/12 (mêmes versions) |
 |---|---|---|---|---|
 | Backend | 11 — 1 critical, 3 high, 7 moderate | 11 — identique | **3 moderate** | 3 moderate (inchangé) |
-| Frontend | 9 — 3 high, 6 moderate | 9 — identique | **5 moderate** | **1 high**, 4 moderate (nouvelle alerte React Router, § 6) |
+| Frontend | 9 — 3 high, 6 moderate | 9 — identique | **5 moderate** | 1 high, 4 moderate (nouvelle alerte React Router, § 6) → **3 moderate** après passage à React Router 7 (§ 6.1) |
 
 Rapports JSON complets : `journaux/npm-audit-backend-avant.json`, `…-apres.json` (idem frontend).
 Les dépendances de **développement** du frontend (`react-scripts` 5 et sa chaîne webpack / jest)
@@ -61,7 +61,7 @@ génération des miniatures d'une photo (sharp 0.35.5, T-SEC-05, T-NR-03), campa
 | Paquet | Alerte | Correctif disponible | Exploitabilité ici | Mesure compensatoire |
 |---|---|---|---|---|
 | `uuid` < 11.1.1 (via `sequelize` 6.37.8 et `gaxios` 6.7.1) — compte pour 3 entrées | Absence de contrôle de borne avec le paramètre `buf` de v3/v5/v6 | Seulement via Sequelize 3 (régression) | **Non exploitable** : Sequelize et gaxios n'appellent que v1/v4, sans `buf` | Suivre les versions de Sequelize 6 |
-| `react-router` / `react-router-dom` 6.30.6 | Redirection ouverte (barre oblique inverse, `//`, tabulation), injection via `deserializeErrors` (SSR) ; **depuis le 02/12 : ReDoS de `matchPath` / `matchRoutes`, classé *high* (§ 6)** | v7 uniquement (aucune version 6 corrigée) | Faible : pas de SSR ; les navigations utilisent des chemins internes ; la seule destination dynamique (`location.state.from`, `Login.jsx` l. 40) vient de l'état interne du routeur, non d'un lien | Migration v7 à planifier |
+| `react-router` / `react-router-dom` 6.30.6 | Redirection ouverte (barre oblique inverse, `//`, tabulation), injection via `deserializeErrors` (SSR) ; **depuis le 02/12 : ReDoS de `matchPath` / `matchRoutes`, classé *high* (§ 6)** | v7 uniquement (aucune version 6 corrigée) — **résolu le 02/12 : React Router 7.18.7 installé (§ 6.1), plus aucune alerte** | Faible : pas de SSR ; les navigations utilisent des chemins internes ; la seule destination dynamique (`location.state.from`, `Login.jsx` l. 40) vient de l'état interne du routeur, non d'un lien | Migration v7 à planifier |
 | `i18next` 23 | `deepExtend` sur des ressources non fiables | v26+ (majeure, avec `react-i18next`) | **Non exploitable** : traductions statiques incluses dans le build | Montée de version à planifier |
 | `quill` ≤ 1.3.7 / `react-quill` | XSS dans l'éditeur | Aucun correctif compatible | Faible : éditeur réservé au super admin ; contenus affichés par `dangerouslySetInnerHTML` (actualités, pages CMS, menus) | CSP `script-src 'self'` sans `unsafe-inline` (bloque scripts et gestionnaires en ligne) ; **recommandé** : assainissement côté serveur (`sanitize-html`) |
 
@@ -144,7 +144,7 @@ Aucune de ces deux alertes n'apparaît dans le scan local du 27/11/2026.
 | Jetons en `localStorage` | Moyen | CSP stricte ; à terme, cookie `HttpOnly` + protection CSRF |
 | Contenu HTML du super admin non assaini côté serveur (Quill) | Faible | CSP ; ajouter `sanitize-html` |
 | Limitation de débit en mémoire, `TRUST_PROXY` à confirmer en production | Moyen | Vérifier l'IP vue par Express dans les journaux AlwaysData |
-| 8 vulnérabilités sans correctif compatible (au 02/12 : 1 *high* React Router + 7 *moderate*) | Faible | Analyse § 2.3 et § 6 ; migration React Router 7 à décider avant la mise en production ; surveillance mensuelle `npm audit` |
+| 6 vulnérabilités *moderate* sans correctif compatible (`uuid` via Sequelize, i18next, Quill) ; l'alerte *high* React Router est résolue (§ 6.1) | Faible | Analyse § 2.3 ; surveillance mensuelle `npm audit` |
 | Pas de journal d'audit des actions sensibles (OWASP A09) | Moyen | Inchangé depuis DP-07 |
 | En-têtes de production non vérifiés (pas d'accès) | Faible | Vérification manuelle après déploiement (guide, étape 7) |
 | Google Identity et Turnstile non testés (T-AUTH-11, T-SEC-13) | Faible | Vérification manuelle après déploiement |
@@ -190,5 +190,43 @@ La CSP stricte et l'absence de rendu côté serveur restent en place.
 1. soit **accepter** ce risque faible et le justifier dans le dossier ;
 2. soit **migrer vers React Router 7**, puis relancer la campagne pour revenir à T-SEC-12 OK.
 
-**Statut d'AN-07 au 02/12/2026.** Corrigée pour le backend (0 high / critical). Pour le frontend :
-**1 alerte high résiduelle**, apparue après la correction, analysée, sans correctif compatible.
+**Statut d'AN-07 au 02/12/2026, 12:40.** Corrigée pour le backend (0 high / critical). Pour le
+frontend : **1 alerte high résiduelle**, apparue après la correction, analysée, sans correctif
+compatible en v6.
+
+### 6.1 Décision et résolution : passage à React Router 7 (02/12/2026)
+
+**Décision de la développeuse :** migrer vers React Router 7.
+
+**Modifications (frontend uniquement) :**
+
+| Élément | Avant | Après |
+|---|---|---|
+| Dépendance | `react-router-dom` 6.30.6 | `react-router` **7.18.7** (`react-router-dom` désinstallé) |
+| Imports | `from 'react-router-dom'` (31 fichiers) | `from 'react-router'` (mêmes composants et hooks : `BrowserRouter`, `Routes`, `Route`, `Link`, `NavLink`, `Navigate`, `Outlet`, `useNavigate`, `useLocation`, `useParams`, `useSearchParams`, `useOutletContext`) |
+| `src/router/index.jsx` | `<BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>` | `<BrowserRouter>` : ces deux comportements sont ceux par défaut en v7 |
+
+La migration est restée courte, pour deux raisons : le projet activait déjà les deux options de
+compatibilité v7, et il n'utilise que le routeur **déclaratif**, sans chargeurs ni actions ni
+`redirect()`. Aucun autre code n'a changé. Pré-requis de React Router 7 : React ≥ 18 (le projet
+est en 18) et Node ≥ 20 pour le build.
+
+**Résultats (12:49 → 13:01, `journaux/campagne-02-12-v7.log`, `journaux/resultats-02-12-v7.json`) :**
+
+| Contrôle | Résultat |
+|---|---|
+| `npm audit --omit=dev` frontend | **3 moderate, 0 high** (`i18next`, `quill`, `react-quill`) — toutes les alertes React Router ont disparu |
+| Build de production | « Compiled successfully », 0 source map |
+| Campagne complète (plan de 55 cas + 18 nouveaux tests) | **109 / 109 vérifications OK** ; T-SEC-12 **OK** |
+| Nouveau test **T-NR-19** (routage, Chrome sans interface, phase 11) | **6 / 6 OK** : 15 pages publiques ; redirections d'un visiteur non connecté (`/parent/…` et `/admin/…` → `/connexion`, adresse inconnue → `/`, actualité inexistante → liste) ; navigation par lien sans rechargement, lien actif signalé, retour arrière ; rôle parent (12 adresses), admin simple (7) et super admin (22), avec les redirections de rôle attendues ; aucune erreur JavaScript ni avertissement React Router |
+| Total | **115 / 115 vérifications OK** |
+
+Transparence : à sa première exécution, le sous-test T-NR-19 / redirections-visiteur était KO.
+Il attendait l'affichage d'une page pour une actualité inexistante, alors que `Actualites.jsx`
+(l. 135, inchangé depuis le commit `ed481f4`) renvoie volontairement vers la liste. Le critère
+avait été écrit sans relire ce composant. Il a été aligné sur le comportement prévu par le code,
+puis le test a été relancé (les deux exécutions sont dans le journal).
+
+**Statut final d'AN-07 (02/12/2026) : corrigée** : 0 vulnérabilité high / critical en
+production, backend et frontend. Restent 6 *moderate*, analysées au § 2.3 : 3 pour `uuid` via
+Sequelize, 3 pour i18next et Quill.

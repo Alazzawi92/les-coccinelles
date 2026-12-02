@@ -6,7 +6,7 @@
 //            dans ProtectedRoute avec les rôles autorisés.
 // ============================================================
 
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
 
 // ── Layouts ──────────────────────────────────────────────────
 import PublicLayout from '../layouts/PublicLayout/PublicLayout';   // Site public (navbar + footer)
@@ -78,15 +78,12 @@ import SuperAdminRoute from './SuperAdminRoute';
 // Garde selon les réglages du super admin (espace parents, création de comptes)
 import ParametreRoute from './ParametreRoute';
 
-// Options "future" : adoptent dès maintenant le comportement de React Router v7
-// (et suppriment les avertissements correspondants dans la console)
-//  - v7_startTransition   : changements de page dans React.startTransition
-//  - v7_relativeSplatPath : liens relatifs corrects dans les routes "*"
-const FUTURE_FLAGS = { v7_startTransition: true, v7_relativeSplatPath: true };
-
+// React Router 7 : les comportements activés auparavant par les options
+// « future » de la v6 (v7_startTransition, v7_relativeSplatPath) sont
+// désormais ceux par défaut — plus aucune option n'est nécessaire.
 const AppRouter = () => {
   return (
-    <BrowserRouter future={FUTURE_FLAGS}>
+    <BrowserRouter>
       <Routes>
 
         {/* ── SITE PUBLIC ─────────────────────────────────────
