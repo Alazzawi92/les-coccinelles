@@ -57,32 +57,47 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Le jeton d'accès est-il expiré ou invalide ? (anomalie AN-11)
+//  - API corrigée : 401 + code JETON_INVALIDE ;
+//  - ancienne API (le backend AlwaysData peut être mis à jour après le site
+//    Vercel) : 403 + message « Token invalide ou expiré ».
+// Un 401 de connexion (mauvais mot de passe, code 2FA faux) ou un 403 de
+// droits (rôle, espace parents fermé, inscription requise) ne déclenche
+// donc PLUS de renouvellement inutile.
+const jetonExpire = (reponse) =>
+  (reponse?.status === 401 && reponse.data?.code === 'JETON_INVALIDE')
+  || (reponse?.status === 403 && reponse.data?.message === 'Token invalide ou expiré');
+
+// Un seul renouvellement à la fois : si plusieurs requêtes échouent en même
+// temps (tableau de bord), elles attendent toutes le MÊME appel au serveur
+let renouvellementEnCours = null;
+const renouvelerSession = () => {
+  if (!renouvellementEnCours) {
+    const refreshToken = localStorage.getItem('refreshToken');
+    renouvellementEnCours = (refreshToken
+      ? axios.post(`${API_URL}/auth/refresh-token`, { refreshToken }) // axios brut : jamais intercepté (pas de boucle)
+          .then(r => { localStorage.setItem('accessToken', r.data.data.accessToken); return r.data.data.accessToken; })
+      : Promise.reject(new Error('Aucun refresh token')))
+      .finally(() => { renouvellementEnCours = null; });
+  }
+  return renouvellementEnCours;
+};
+
 // Intercepteur : gérer les erreurs et le token expiré
 api.interceptors.response.use(
   (response) => response, // Réponse OK → retourner directement
   async (error) => {
     const requeteOrigine = error.config;
 
-    // Token expiré (403) et pas encore en train de retenter
-    // (sauf "inscription requise" : un nouveau token n'y changerait rien)
-    if (error.response?.status === 403 && !requeteOrigine._retry
-        && error.response?.data?.code !== 'INSCRIPTION_REQUISE') {
+    // Jeton expiré et requête pas encore retentée (_retry : 1 seul essai, pas de boucle)
+    if (requeteOrigine && jetonExpire(error.response) && !requeteOrigine._retry) {
       requeteOrigine._retry = true;
       try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          // Tenter de renouveler le token
-          const reponse = await axios.post(
-            `${API_URL}/auth/refresh-token`,
-            { refreshToken }
-          );
-          const { accessToken } = reponse.data.data;
-          localStorage.setItem('accessToken', accessToken); // Sauvegarder le nouveau token
-          requeteOrigine.headers.Authorization = `Bearer ${accessToken}`;
-          return api(requeteOrigine); // Relancer la requête originale
-        }
+        const accessToken = await renouvelerSession();
+        requeteOrigine.headers.Authorization = `Bearer ${accessToken}`;
+        return api(requeteOrigine); // Relancer la requête originale
       } catch (refreshErr) {
-        // Refresh token invalide → déconnecter l'utilisateur
+        // Refresh token absent, invalide ou révoqué → déconnecter l'utilisateur
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
         window.location.href = '/connexion';

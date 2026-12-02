@@ -10,7 +10,7 @@
 //            ProtectedRoute roles=['admin','super_admin']).
 // ============================================================
 
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 
 const SuperAdminRoute = () => {

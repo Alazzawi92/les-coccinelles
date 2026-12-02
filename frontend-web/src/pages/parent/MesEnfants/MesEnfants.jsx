@@ -11,7 +11,7 @@
 // ============================================================
 
 import { useState, useEffect } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router';
 import { useTranslation, Trans } from 'react-i18next';
 import api from '../../../services/api';
 import i18n from '../../../i18n';

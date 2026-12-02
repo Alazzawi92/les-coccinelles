@@ -1,0 +1,54 @@
+### mariadb:10.11 — 10.11.19-MariaDB-ubu2204
+## 1. schema.sql (installation initiale, base neuve)
+code retour mysql : 0
+TABLES	25
+METIER	24
+COLONNES	249
+FK	32
+FK_CASCADE	19
+FK_SET_NULL	13
+CHECK	2
+INDEX	70
+COLLATIONS	utf8mb4_unicode_ci
+MIGRATIONS_TERMINEES	12
+## 2. schema.alwaysdata.sql (base créée à vide puis import, comme phpMyAdmin)
+code retour mysql : 0
+TABLES	25
+METIER	24
+COLONNES	249
+FK	32
+FK_CASCADE	19
+FK_SET_NULL	13
+CHECK	2
+INDEX	70
+COLLATIONS	utf8mb4_unicode_ci
+MIGRATIONS_TERMINEES	12
+## 3. Seconde exécution de schema.sql (relançable ?)
+code retour mysql : 0
+## 4. Règles ON DELETE des clés vers users
+absences.user_id CASCADE NO
+absences.valide_par SET NULL YES
+actualites.auteur_id SET NULL YES
+appareils_confiance.user_id CASCADE NO
+cms_pages.modifie_par SET NULL YES
+consentements_photo.user_id CASCADE NO
+deux_facteurs.user_id CASCADE NO
+documents.user_id CASCADE NO
+emargements.signe_par SET NULL YES
+enfants.user_id CASCADE NO
+galerie_albums.cree_par SET NULL YES
+galerie_photos.cree_par SET NULL YES
+inscriptions.traite_par SET NULL YES
+inscriptions.user_id CASCADE NO
+menus.redige_par SET NULL YES
+messages.destinataire_id CASCADE NO
+messages.expediteur_id CASCADE NO
+notifications.user_id CASCADE NO
+parametres.modifie_par SET NULL YES
+suivi_quotidien.redige_par SET NULL YES
+## 5. Contraintes CHECK
+--------------
+INSERT INTO coccinelles_db.fermetures (date_debut,date_fin,motif) VALUES ('2027-01-02','2027-01-01','test')
+--------------
+
+ERROR 4025 (23000) at line 1: CONSTRAINT `chk_fermetures_dates` failed for `coccinelles_db`.`fermetures`

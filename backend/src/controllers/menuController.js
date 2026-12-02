@@ -46,7 +46,9 @@ const formaterMenu = (menu) => {
 const dateDuCycle = (numero) => `2000-01-${String(1 + (numero - 1) * 7).padStart(2, '0')}`;
 
 // Vérifie le format AAAA-MM-JJ et que la date existe
-const dateValide = (date) => /^\d{4}-\d{2}-\d{2}$/.test(date) && !isNaN(new Date(`${date}T00:00:00Z`));
+// (aller-retour par toISOString : « 2027-02-30 » deviendrait le 2 mars, il est donc refusé)
+const dateValide = (date) => /^\d{4}-\d{2}-\d{2}$/.test(date) && !isNaN(new Date(`${date}T00:00:00Z`))
+  && new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) === date;
 
 // Date du jour en France, au format AAAA-MM-JJ (le serveur peut être en UTC)
 const aujourdhui = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' });

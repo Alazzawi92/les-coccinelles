@@ -29,6 +29,17 @@ if (MOUNT_PREFIX) {
   });
 }
 
+// ── PROXY DE L'HÉBERGEUR ────────────────────────────────────────────
+// Derrière le proxy d'AlwaysData, Express voit l'IP du proxy : tous les
+// visiteurs partageraient alors le même compteur anti-force brute
+// (express-rate-limit). TRUST_PROXY=1 fait confiance au 1er proxy
+// (X-Forwarded-For). À NE PAS activer sans proxy : l'en-tête serait
+// falsifiable par le client. Vide par défaut (local, Docker, tests).
+if (process.env.TRUST_PROXY) {
+  const valeur = process.env.TRUST_PROXY;
+  app.set('trust proxy', /^\d+$/.test(valeur) ? Number(valeur) : valeur); // Nombre de proxys ou liste d'adresses
+}
+
 // ── MIDDLEWARES GLOBAUX ─────────────────────────────────────────────
 
 // Sécurité des headers HTTP (corrections rapport ZAP) :
@@ -60,6 +71,13 @@ app.use(helmet({
     }
   }
 }));
+
+// Permissions-Policy : l'API n'utilise ni caméra, ni micro, ni géolocalisation
+// (même politique que le frontend dans vercel.json ; alerte ZAP 10063)
+app.use((req, res, next) => {
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
 
 // Cache-Control restrictif sur toute l'API : les réponses contiennent
 // des données personnelles (parents, enfants, messages...), donc on
@@ -143,6 +161,14 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'Serveur Les Coccinelles opérationnel' });
 });
 
+// ── ROUTE INCONNUE ───────────────────────────────────────────────────
+// Sans ce gestionnaire, Express renvoie une page HTML 404 avec sa propre
+// CSP minimale (alerte ZAP 10055 du scan local DP-10). Ici : JSON, avec les
+// en-têtes de sécurité de Helmet comme pour toute autre réponse.
+app.use((req, res) => {
+  res.status(404).json({ success: false, message: 'Route introuvable' });
+});
+
 // ── GESTION DES ERREURS CORS ─────────────────────────────────────────
 // Une origine non autorisée déclenche une erreur dans le middleware cors.
 // Sans ce gestionnaire, Express renverrait une page HTML "500 Internal
@@ -166,6 +192,19 @@ app.use((err, req, res, next) => {
     ? `Fichier trop lourd : ${require('./src/config/limites').TAILLE_MAX_DOCUMENT_MO} Mo maximum par document`
     : err.message;
   return res.status(400).json({ success: false, message });
+});
+
+// ── ERREURS NON GÉRÉES (dernier recours) ─────────────────────────────
+// Sans ce gestionnaire, Express renvoie une page HTML, avec la pile
+// d'appels (chemins du serveur) hors production. Ici : toujours du JSON,
+// jamais de détail technique ; le détail reste dans les logs du serveur.
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  // Corps JSON mal formé ou trop gros (body-parser) : erreur du client
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ success: false, message: 'Corps de requête JSON invalide' });
+  if (err.type === 'entity.too.large')    return res.status(413).json({ success: false, message: 'Requête trop volumineuse' });
+  console.error(`❌ Erreur non gérée ${req.method} ${req.path} :`, err.message);
+  return res.status(500).json({ success: false, message: 'Erreur serveur' });
 });
 
 // ── DÉMARRAGE DU SERVEUR ─────────────────────────────────────────────

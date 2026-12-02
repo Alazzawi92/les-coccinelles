@@ -3,11 +3,13 @@ const fs   = require('fs');
 const path = require('path');
 const { empreinteFichier, detecterTypeReel, DOSSIER_PRIVE } = require('../middlewares/upload.middleware');
 const { aujourdhuiParis } = require('../validators/inscription.validator');
-const { Inscription, Enfant, User, InscriptionDocument } = require('../models');
+const { sequelize, Inscription, Enfant, User, InscriptionDocument } = require('../models');
 const { notifierStatutInscription, creerNotification } = require('../services/notification.service');
 const { envoyerStatutInscription } = require('../services/mail.service');
 const { familleInscrite } = require('../middlewares/inscription.middleware');
 const { succes, erreur, cree } = require('../utils/response');
+const { supprimerFichiersRecus } = require('../utils/fichiersRecus');
+const { Op } = require('sequelize');
 
 // GET /api/inscriptions
 const lister = async (req, res) => {
@@ -59,9 +61,8 @@ const stats = async (req, res) => {
 // (doit correspondre à la liste PIECES du formulaire parent)
 const NB_PIECES_OBLIGATOIRES = 6; // Dont le livret de famille
 
-// Supprime du disque les fichiers uploadés d'une requête refusée
-const supprimerFichiers = (fichiers = []) =>
-  fichiers.forEach(f => fs.unlink(f.path, () => {}));
+// Supprime du disque les fichiers uploadés d'une requête refusée (à attendre avant de répondre)
+const supprimerFichiers = (fichiers = []) => supprimerFichiersRecus(fichiers);
 
 // Statuts d'une demande "active" : tant qu'une demande est dans l'un de ces
 // statuts, on ne peut pas en créer une 2e pour le même enfant
@@ -97,68 +98,90 @@ const chercherDoublon = (fichiers, labels, empreintesExistantes = {}) => {
   return null;
 };
 
+// Erreur « métier » levée dans une transaction : annule tout et donne le code HTTP
+class RefusMetier extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+
+// labels[] reçus en multipart : un seul label arrive en texte, plusieurs en tableau
+const lireLabels = (body) => (body.labels ? (Array.isArray(body.labels) ? body.labels : [body.labels]) : []);
+
 // POST /api/inscriptions (multipart : champs + fichiers + labels[])
+// Tout ou rien (anomalie AN-03) : la demande et ses pièces sont créées dans
+// UNE transaction. Au moindre échec, rien ne reste en base (ROLLBACK) et les
+// fichiers reçus par CETTE requête sont supprimés du disque (noms aléatoires
+// générés par multer : aucun fichier d'une autre demande n'est concerné).
 const creer = async (req, res) => {
   const fichiers = req.files || [];
   try {
     // Toutes les pièces justificatives sont obligatoires
     if (fichiers.length < NB_PIECES_OBLIGATOIRES) {
-      supprimerFichiers(fichiers);
+      await supprimerFichiers(fichiers);
       return erreur(res, `Les ${NB_PIECES_OBLIGATOIRES} documents obligatoires doivent être fournis`, 400);
     }
 
-    // Vérifier que l'enfant appartient bien au parent connecté
-    const enfant = await Enfant.findOne({ where: { id: req.body.enfant_id, user_id: req.user.id } });
-    if (!enfant) { supprimerFichiers(fichiers); return erreur(res, 'Enfant non trouvé', 404); }
-
-    // La date de début ne peut pas précéder la naissance de l'enfant
-    // (la date passée est déjà refusée par le validateur)
-    const naissance = String(enfant.date_naissance).slice(0, 10);
-    if (req.body.date_debut_souhaitee < naissance) {
-      supprimerFichiers(fichiers);
-      return erreur(res, 'La date de début souhaitée ne peut pas être antérieure à la naissance de l\'enfant', 400);
-    }
-
-    // Une seule demande active par enfant
-    const demandeActive = await Inscription.findOne({
-      where: { enfant_id: enfant.id, statut: STATUTS_ACTIFS }
-    });
-    if (demandeActive) {
-      supprimerFichiers(fichiers);
-      return erreur(res, `${enfant.prenom} ${enfant.nom} a déjà une demande d'inscription en cours ou acceptée`, 409);
-    }
-
     // Un même fichier ne peut pas servir pour deux documents différents
-    const labelsEnvoyes = req.body.labels
-      ? (Array.isArray(req.body.labels) ? req.body.labels : [req.body.labels])
-      : [];
+    // (lecture des fichiers seulement : fait avant d'ouvrir la transaction)
+    const labelsEnvoyes = lireLabels(req.body);
     const doublon = chercherDoublon(fichiers, labelsEnvoyes);
-    if (doublon) { supprimerFichiers(fichiers); return erreur(res, doublon, 400); }
+    if (doublon) { await supprimerFichiers(fichiers); return erreur(res, doublon, 400); }
 
-    // Champs autorisés uniquement (jamais statut, commentaire_admin... envoyés
-    // par le parent). En multipart tout arrive en texte : '' → null, JSON parsé.
-    const { enfant_id, date_debut_souhaitee, jours_souhaites, temps_accueil, commentaire_parent, preinscription } = req.body;
-    const inscription = await Inscription.create({
-      enfant_id,
-      user_id:              req.user.id,
-      date_debut_souhaitee: date_debut_souhaitee || null,
-      jours_souhaites:      jours_souhaites || null,
-      temps_accueil:        temps_accueil || null,
-      commentaire_parent:   commentaire_parent || null,
-      preinscription:       typeof preinscription === 'string' ? JSON.parse(preinscription) : preinscription
+    const { inscription, enfant } = await sequelize.transaction(async (t) => {
+      // Fiche de l'enfant VERROUILLÉE jusqu'à la fin de la transaction : deux
+      // envois simultanés pour le même enfant passent l'un après l'autre, et
+      // le second voit la demande du premier (pas de doublon possible)
+      const enfant = await Enfant.findOne({
+        where: { id: req.body.enfant_id, user_id: req.user.id }, // L'enfant appartient au parent connecté
+        transaction: t,
+        lock: t.LOCK.UPDATE
+      });
+      if (!enfant) throw new RefusMetier(404, 'Enfant non trouvé');
+
+      // La date de début ne peut pas précéder la naissance de l'enfant
+      // (la date passée est déjà refusée par le validateur)
+      const naissance = String(enfant.date_naissance).slice(0, 10);
+      if (req.body.date_debut_souhaitee < naissance) {
+        throw new RefusMetier(400, 'La date de début souhaitée ne peut pas être antérieure à la naissance de l\'enfant');
+      }
+
+      // Une seule demande active par enfant
+      const demandeActive = await Inscription.findOne({
+        where: { enfant_id: enfant.id, statut: STATUTS_ACTIFS },
+        transaction: t
+      });
+      if (demandeActive) {
+        throw new RefusMetier(409, `${enfant.prenom} ${enfant.nom} a déjà une demande d'inscription en cours ou acceptée`);
+      }
+
+      // Champs autorisés uniquement (jamais statut, commentaire_admin... envoyés
+      // par le parent). En multipart tout arrive en texte : '' → null, JSON parsé.
+      const { date_debut_souhaitee, jours_souhaites, temps_accueil, commentaire_parent, preinscription } = req.body;
+      const inscription = await Inscription.create({
+        enfant_id:            enfant.id,
+        user_id:              req.user.id,
+        date_debut_souhaitee: date_debut_souhaitee || null,
+        jours_souhaites:      jours_souhaites || null,
+        temps_accueil:        temps_accueil || null,
+        commentaire_parent:   commentaire_parent || null,
+        preinscription:       typeof preinscription === 'string' ? JSON.parse(preinscription) : preinscription
+      }, { transaction: t });
+
+      // Rattacher les pièces une par une, dans la même transaction
+      // (labels[] dans le même ordre que les fichiers)
+      for (const [i, f] of fichiers.entries()) {
+        await InscriptionDocument.create({
+          inscription_id: inscription.id,
+          label:          labelsEnvoyes[i] || f.originalname,
+          fichier_path:   cheminPrive(f),               // Stockage privé (hors dossier public)
+          fichier_nom:    f.originalname
+        }, { transaction: t });
+      }
+      return { inscription, enfant }; // COMMIT ici
     });
 
-    // Rattacher les pièces justificatives (labels[] dans le même ordre que les fichiers)
-    await Promise.all(fichiers.map((f, i) => InscriptionDocument.create({
-      inscription_id: inscription.id,
-      label:          labelsEnvoyes[i] || f.originalname,
-      fichier_path:   cheminPrive(f),                 // Stockage privé (hors dossier public)
-      fichier_nom:    f.originalname
-    })));
-
-    // Prévenir toute l'équipe (admin + super admin actifs) de la nouvelle demande.
-    // creerNotification ne lève jamais d'erreur : la demande reste enregistrée
-    // même si une notification échoue.
+    // Prévenir toute l'équipe (admin + super admin actifs) de la nouvelle demande,
+    // APRÈS la validation de la transaction (jamais de notification pour une
+    // demande annulée). creerNotification ne lève jamais d'erreur.
     const admins = await User.findAll({ where: { role: ['admin', 'super_admin'], actif: true } });
     await Promise.all(admins.map(admin => creerNotification(
       admin.id,
@@ -171,7 +194,8 @@ const creer = async (req, res) => {
 
     return cree(res, inscription, 'Demande d\'inscription envoyée');
   } catch (err) {
-    supprimerFichiers(fichiers);
+    await supprimerFichiers(fichiers); // ROLLBACK déjà fait par Sequelize : on retire aussi les fichiers
+    if (err instanceof RefusMetier) return erreur(res, err.message, err.status);
     console.error('Erreur création inscription :', err.message);
     return erreur(res, 'Erreur lors de la création de la demande');
   }
@@ -235,9 +259,20 @@ const modifier = async (req, res) => {
 // PATCH /api/inscriptions/:id/statut (admin)
 const changerStatut = async (req, res) => {
   try {
+    // statut et commentaire_admin sont déjà validés par la route (validerStatut)
     const { statut, commentaire_admin } = req.body;
     const inscription = await Inscription.findByPk(req.params.id);
     if (!inscription) return erreur(res, 'Inscription non trouvée', 404);
+
+    // Transition : réactiver une demande (ex : refusée → acceptée) est possible,
+    // mais pas si l'enfant a déjà une AUTRE demande active (règle « une seule
+    // demande active par enfant », également appliquée à la création)
+    if (STATUTS_ACTIFS.includes(statut) && !STATUTS_ACTIFS.includes(inscription.statut)) {
+      const autreActive = await Inscription.findOne({
+        where: { enfant_id: inscription.enfant_id, statut: STATUTS_ACTIFS, id: { [Op.ne]: inscription.id } }
+      });
+      if (autreActive) return erreur(res, 'Cet enfant a déjà une autre demande d\'inscription en cours ou acceptée', 409);
+    }
 
     await inscription.update({
       statut,
@@ -298,21 +333,27 @@ const ajouterDocuments = async (req, res) => {
       catch { /* fichier absent du disque : ignoré */ }
     });
     const doublon = chercherDoublon(fichiers, labels, empreintesExistantes);
-    if (doublon) { supprimerFichiers(fichiers); return erreur(res, doublon, 400); }
+    if (doublon) { await supprimerFichiers(fichiers); return erreur(res, doublon, 400); }
 
-    const docs = await Promise.all(
-      fichiers.map((f, i) => InscriptionDocument.create({
-        inscription_id: inscription.id,
-        label:          labels[i] || f.originalname,
-        fichier_path:   cheminPrive(f),               // Stockage privé (hors dossier public)
-        fichier_nom:    f.originalname
-      }))
-    );
+    // Pièces + éventuel changement de statut : tout ou rien (même transaction)
+    const repasseEnCours = req.user.role === 'parent' && inscription.statut === 'incomplet';
+    const docs = await sequelize.transaction(async (t) => {
+      const crees = [];
+      for (const [i, f] of fichiers.entries()) {
+        crees.push(await InscriptionDocument.create({
+          inscription_id: inscription.id,
+          label:          labels[i] || f.originalname,
+          fichier_path:   cheminPrive(f),             // Stockage privé (hors dossier public)
+          fichier_nom:    f.originalname
+        }, { transaction: t }));
+      }
+      // Dossier incomplet complété par le parent : la demande repasse "en cours"
+      if (repasseEnCours) await inscription.update({ statut: 'en_cours' }, { transaction: t });
+      return crees;
+    });
 
-    // Dossier incomplet complété par le parent : la demande repasse
-    // "en cours" et toute l'équipe est prévenue
-    if (req.user.role === 'parent' && inscription.statut === 'incomplet') {
-      await inscription.update({ statut: 'en_cours' });
+    // Toute l'équipe est prévenue, après la validation de la transaction
+    if (repasseEnCours) {
       const enfant = await Enfant.findByPk(inscription.enfant_id);
       const admins = await User.findAll({ where: { role: ['admin', 'super_admin'], actif: true } });
       await Promise.all(admins.map(admin => creerNotification(
@@ -327,9 +368,9 @@ const ajouterDocuments = async (req, res) => {
 
     return cree(res, docs, 'Documents ajoutés');
   } catch (err) {
-    supprimerFichiers(req.files);
+    await supprimerFichiers(req.files); // ROLLBACK fait : aucun fichier orphelin sur le disque
     console.error('Erreur ajouterDocuments :', err.message);
-    return erreur(res, 'Erreur lors de l\'ajout des documents : ' + err.message);
+    return erreur(res, 'Erreur lors de l\'ajout des documents'); // Détail technique jamais renvoyé au navigateur
   }
 };
 

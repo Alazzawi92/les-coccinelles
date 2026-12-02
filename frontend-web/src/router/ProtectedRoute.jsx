@@ -7,7 +7,7 @@
 //            parent et admin.
 // ============================================================
 
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import Chargement from '../components/ui/Chargement/Chargement';

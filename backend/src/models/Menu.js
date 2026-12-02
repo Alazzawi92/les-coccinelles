@@ -22,7 +22,7 @@ const Menu = sequelize.define('Menu', {
   jeudi_allergenes:    { type: DataTypes.STRING(255) },
   vendredi_allergenes: { type: DataTypes.STRING(255) },
   publie:          { type: DataTypes.BOOLEAN, defaultValue: false },
-  redige_par:      { type: DataTypes.INTEGER, allowNull: false }
+  redige_par:      { type: DataTypes.INTEGER, allowNull: true }  // NULL si le compte de l'auteur a été supprimé (migration 011)
 }, {
   tableName:  'menus',
   timestamps: true,

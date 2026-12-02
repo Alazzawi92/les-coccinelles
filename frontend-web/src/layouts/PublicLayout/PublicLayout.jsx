@@ -6,7 +6,7 @@
 //            <Outlet />.
 // ============================================================
 
-import { Outlet, NavLink, Link } from 'react-router-dom';
+import { Outlet, NavLink, Link } from 'react-router';
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';

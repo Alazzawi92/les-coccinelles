@@ -24,7 +24,7 @@ const SuiviQuotidien = sequelize.define('SuiviQuotidien', {
   selles_details:{ type: DataTypes.JSON },                               // Tableau [{heure, type}] : un élément par selle
   temperature:   { type: DataTypes.DECIMAL(4, 1) },
   note_generale: { type: DataTypes.TEXT },
-  redige_par:    { type: DataTypes.INTEGER, allowNull: false }
+  redige_par:    { type: DataTypes.INTEGER, allowNull: true }  // NULL si le compte de l'auteur a été supprimé (migration 011)
 }, {
   tableName:  'suivi_quotidien',
   timestamps: true,

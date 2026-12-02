@@ -79,19 +79,32 @@ const modifier = async (req, res) => {
     const absence = await Absence.findOne({ where: { id: req.params.id, user_id: req.user.id } });
     if (!absence) return erreur(res, 'Absence non trouvée', 404);
     if (absence.statut !== 'en_attente') return erreur(res, 'Impossible de modifier une absence déjà traitée', 400);
-    // Champs modifiables par le parent (seulement ceux réellement envoyés)
+    // Champs modifiables par le parent (seulement ceux réellement envoyés,
+    // déjà validés par la route : format des dates, motif, longueur)
     const modifs = {};
     ['date_debut', 'date_fin', 'motif', 'description'].forEach(c => { if (req.body[c] !== undefined) modifs[c] = req.body[c]; });
+
+    // Modification partielle (anomalie AN-05) : la période FINALE (valeur
+    // envoyée, sinon valeur déjà enregistrée) doit rester cohérente
+    const debut = modifs.date_debut ?? String(absence.date_debut).slice(0, 10);
+    const fin   = modifs.date_fin   ?? String(absence.date_fin).slice(0, 10);
+    if (fin < debut) return erreur(res, 'La date de fin doit être après la date de début', 400);
+
     await absence.update(modifs);
     return succes(res, absence, 'Absence mise à jour');
   } catch (err) { return erreur(res, 'Erreur lors de la mise à jour'); }
 };
 
+// PATCH /api/absences/:id/valider (équipe) — statut validé par la route
+// ('validee' ou 'refusee', anomalie AN-08). Seule une absence EN ATTENTE
+// se traite (comme dans l'interface) : une absence validée compte pour la
+// facturation et ne change plus de statut en silence.
 const valider = async (req, res) => {
   try {
     const { statut } = req.body; // 'validee' ou 'refusee'
     const absence = await Absence.findByPk(req.params.id);
     if (!absence) return erreur(res, 'Absence non trouvée', 404);
+    if (absence.statut !== 'en_attente') return erreur(res, 'Cette absence a déjà été traitée', 409);
 
     await absence.update({ statut, valide_par: req.user.id, date_validation: new Date() });
 

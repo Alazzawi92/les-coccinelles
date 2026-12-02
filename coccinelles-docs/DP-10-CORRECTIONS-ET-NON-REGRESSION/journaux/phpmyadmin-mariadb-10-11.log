@@ -1,0 +1,58 @@
+### mariadb:10.11 — 10.11.19-MariaDB-ubu2204
+## 0. Base « alazzawi_coccinelles » = schéma AlwaysData e67fb63 (réparé AN-01) + données fictives
+Lignes avant : 3,1,1,1,1,1,1
+## 1. 011 (version phpMyAdmin) exécutée depuis information_schema
+code retour : 0
+## 2. 011 relancée (relance sans danger ?)
+code retour : 0
+## 3. Enregistrement 001 à 010
+version	statut
+001_connexion_google.sql	terminee
+002_biberons_detail.sql	terminee
+003_selles_detail.sql	terminee
+004_notifications_code.sql	terminee
+005_parametres.sql	terminee
+006_deux_facteurs.sql	terminee
+007_menus_allergenes.sql	terminee
+008_presentation_contenus.sql	terminee
+009_appareils_confiance.sql	terminee
+010_suppression_compte.sql	terminee
+011_integrite_donnees_equipe.sql	terminee
+code retour : 0
+## 4. 012 (version phpMyAdmin) depuis information_schema
+code retour : 0
+## 5. Contrôles du guide
+001_connexion_google.sql	terminee
+002_biberons_detail.sql	terminee
+003_selles_detail.sql	terminee
+004_notifications_code.sql	terminee
+005_parametres.sql	terminee
+006_deux_facteurs.sql	terminee
+007_menus_allergenes.sql	terminee
+008_presentation_contenus.sql	terminee
+009_appareils_confiance.sql	terminee
+010_suppression_compte.sql	terminee
+011_integrite_donnees_equipe.sql	terminee
+012_collation_unicode.sql	terminee
+chk_fermetures_dates
+params
+siestes
+biberons
+selles_details
+chk_absences_dates
+preinscription
+jours_presence
+utf8mb4_unicode_ci
+utf8mb4_unicode_ci
+Règles des 6 colonnes d'auteur :
+actualites.auteur_id SET NULL
+emargements.signe_par SET NULL
+galerie_albums.cree_par SET NULL
+galerie_photos.cree_par SET NULL
+menus.redige_par SET NULL
+suivi_quotidien.redige_par SET NULL
+Lignes après : 3,1,1,1,1,1,1
+## 6. Suppression du compte 5 (auteur) : contenus conservés ?
+1,1,1,1,1,1
+## 7. Comparaison avec une installation neuve
+STRUCTURE IDENTIQUE à une installation neuve

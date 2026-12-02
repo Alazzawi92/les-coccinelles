@@ -1,0 +1,631 @@
+✅ Serveur email connecté
+Executing (default): SELECT 1+1 AS result
+✅ Base de données connectée
+Executing (default): DELETE FROM `users` WHERE `role` = 'parent' AND `email_verifie` = false AND `actif` = false AND `created_at` < '2026-11-26 11:04:03'
+🚀 Serveur démarré sur http://localhost:3001
+Executing (default): SELECT `cle`, `valeur`, `modifie_par`, `updated_at` FROM `parametres` AS `Parametre` WHERE `Parametre`.`cle` IN ('espace_parents_ouvert', 'creation_comptes_ouverte');
+[0mGET /api/parametres/public [32m200[0m 5.506 ms - 106[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.a@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 3;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 3;
+Executing (default): INSERT INTO `deux_facteurs` (`user_id`,`code_empreinte`,`expire_le`,`envoye_le`,`tentatives`,`created_at`,`updated_at`) VALUES (?,?,?,?,?,?,?);
+[0mPOST /api/auth/login [32m200[0m 282.045 ms - 296[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (2b3fc3a4-ee9e-4b10-8203-f49c02e0af08): START TRANSACTION;
+Executing (2b3fc3a4-ee9e-4b10-8203-f49c02e0af08): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 3 FOR UPDATE;
+Executing (2b3fc3a4-ee9e-4b10-8203-f49c02e0af08): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (2b3fc3a4-ee9e-4b10-8203-f49c02e0af08): COMMIT;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+[0mPOST /api/auth/2fa/verifier [32m200[0m 17.609 ms - 520[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (8d42e628-6414-4d2c-b523-fcd9f66fc013): START TRANSACTION;
+Executing (8d42e628-6414-4d2c-b523-fcd9f66fc013): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 3 FOR UPDATE;
+Executing (8d42e628-6414-4d2c-b523-fcd9f66fc013): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m400[0m 5.583 ms - 74[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.a@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 227.816 ms - 61[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT `password` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mGET /api/users/me [32m200[0m 5.874 ms - 384[0m
+[0mGET /api/users/me [33m401[0m 0.396 ms - 63[0m
+[0mGET /api/users/me [33m401[0m 0.996 ms - 79[0m
+[0mGET /api/users/me [33m401[0m 1.022 ms - 79[0m
+[0mGET /api/users/me [33m401[0m 0.953 ms - 79[0m
+[0mGET /api/users/me [33m401[0m 0.424 ms - 79[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.c@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 6;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 6;
+Executing (default): INSERT INTO `deux_facteurs` (`user_id`,`code_empreinte`,`expire_le`,`envoye_le`,`tentatives`,`created_at`,`updated_at`) VALUES (?,?,?,?,?,?,?);
+[0mPOST /api/auth/login [32m200[0m 244.593 ms - 296[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 6;
+Executing (97da22f3-825f-49af-974f-e1c927e48298): START TRANSACTION;
+Executing (97da22f3-825f-49af-974f-e1c927e48298): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 6 FOR UPDATE;
+Executing (97da22f3-825f-49af-974f-e1c927e48298): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (97da22f3-825f-49af-974f-e1c927e48298): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 12.105 ms - 44[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 6;
+Executing (cad916e4-3ab9-427b-b364-62e95b5396fe): START TRANSACTION;
+Executing (cad916e4-3ab9-427b-b364-62e95b5396fe): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 6 FOR UPDATE;
+Executing (cad916e4-3ab9-427b-b364-62e95b5396fe): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (cad916e4-3ab9-427b-b364-62e95b5396fe): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 7.514 ms - 44[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 6;
+Executing (25954db0-3803-47e4-a7bd-4278c20fbad9): START TRANSACTION;
+Executing (25954db0-3803-47e4-a7bd-4278c20fbad9): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 6 FOR UPDATE;
+Executing (25954db0-3803-47e4-a7bd-4278c20fbad9): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (25954db0-3803-47e4-a7bd-4278c20fbad9): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 6.331 ms - 44[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 6;
+Executing (3e945e56-d8c3-4459-ad53-5d8e1555c8d9): START TRANSACTION;
+Executing (3e945e56-d8c3-4459-ad53-5d8e1555c8d9): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 6 FOR UPDATE;
+Executing (3e945e56-d8c3-4459-ad53-5d8e1555c8d9): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (3e945e56-d8c3-4459-ad53-5d8e1555c8d9): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 5.954 ms - 44[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 6;
+Executing (298ee1c7-0511-4259-9c28-d83f9fcc274c): START TRANSACTION;
+Executing (298ee1c7-0511-4259-9c28-d83f9fcc274c): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 6 FOR UPDATE;
+Executing (298ee1c7-0511-4259-9c28-d83f9fcc274c): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`tentatives`=?,`bloque_jusqu`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (298ee1c7-0511-4259-9c28-d83f9fcc274c): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m429[0m 6.756 ms - 83[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 6;
+Executing (9e8d5256-12d3-4999-9cfd-ca8f36f43177): START TRANSACTION;
+Executing (9e8d5256-12d3-4999-9cfd-ca8f36f43177): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 6 FOR UPDATE;
+Executing (9e8d5256-12d3-4999-9cfd-ca8f36f43177): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m429[0m 4.408 ms - 83[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.c@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 6;
+[0mPOST /api/auth/login [33m429[0m 232.724 ms - 83[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.e@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8;
+Executing (default): INSERT INTO `deux_facteurs` (`user_id`,`code_empreinte`,`expire_le`,`envoye_le`,`tentatives`,`created_at`,`updated_at`) VALUES (?,?,?,?,?,?,?);
+[0mPOST /api/auth/login [32m200[0m 245.375 ms - 296[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 8;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 8;
+Executing (2ea0f3cd-0716-488c-91f3-0793c034934e): START TRANSACTION;
+Executing (2ea0f3cd-0716-488c-91f3-0793c034934e): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8 FOR UPDATE;
+Executing (2ea0f3cd-0716-488c-91f3-0793c034934e): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (2ea0f3cd-0716-488c-91f3-0793c034934e): COMMIT;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 8;
+Executing (99130120-4e71-46db-ab3b-21a2b57beca7): START TRANSACTION;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 8;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 25.482 ms - 44[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 8;
+Executing (99130120-4e71-46db-ab3b-21a2b57beca7): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8 FOR UPDATE;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 8;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 8;
+Executing (99130120-4e71-46db-ab3b-21a2b57beca7): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (740128a3-dff3-4eac-a4f2-86af64c12f75): START TRANSACTION;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 8;
+Executing (2c10ff7e-da6a-4586-9878-772d5c78cca3): START TRANSACTION;
+Executing (b8883756-63bb-47b8-943e-f989b3f951aa): START TRANSACTION;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 8;
+Executing (740128a3-dff3-4eac-a4f2-86af64c12f75): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8 FOR UPDATE;
+Executing (f2fab55b-9a96-407e-8ca0-c45f24f9e21d): START TRANSACTION;
+Executing (2c10ff7e-da6a-4586-9878-772d5c78cca3): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8 FOR UPDATE;
+Executing (b8883756-63bb-47b8-943e-f989b3f951aa): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8 FOR UPDATE;
+Executing (8aeadca9-7a2a-47be-9c23-769137b6aae4): START TRANSACTION;
+Executing (99130120-4e71-46db-ab3b-21a2b57beca7): COMMIT;
+Executing (f2fab55b-9a96-407e-8ca0-c45f24f9e21d): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8 FOR UPDATE;
+Executing (b23cff28-44d4-4198-b7c3-37f4f4559408): START TRANSACTION;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 8;
+Executing (8aeadca9-7a2a-47be-9c23-769137b6aae4): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8 FOR UPDATE;
+Executing (ec1ebb5e-650d-43e8-964c-f0982ff87b88): START TRANSACTION;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 40.253 ms - 44[0m
+Executing (b23cff28-44d4-4198-b7c3-37f4f4559408): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8 FOR UPDATE;
+Executing (761d0380-c9d8-454f-973a-57d35592966b): START TRANSACTION;
+Executing (740128a3-dff3-4eac-a4f2-86af64c12f75): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (ec1ebb5e-650d-43e8-964c-f0982ff87b88): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8 FOR UPDATE;
+Executing (761d0380-c9d8-454f-973a-57d35592966b): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 8 FOR UPDATE;
+Executing (740128a3-dff3-4eac-a4f2-86af64c12f75): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 41.704 ms - 44[0m
+Executing (2c10ff7e-da6a-4586-9878-772d5c78cca3): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (2c10ff7e-da6a-4586-9878-772d5c78cca3): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 40.719 ms - 44[0m
+Executing (b8883756-63bb-47b8-943e-f989b3f951aa): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`tentatives`=?,`bloque_jusqu`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (b8883756-63bb-47b8-943e-f989b3f951aa): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m429[0m 40.238 ms - 83[0m
+Executing (f2fab55b-9a96-407e-8ca0-c45f24f9e21d): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m429[0m 38.201 ms - 83[0m
+Executing (8aeadca9-7a2a-47be-9c23-769137b6aae4): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m429[0m 34.543 ms - 83[0m
+Executing (b23cff28-44d4-4198-b7c3-37f4f4559408): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m429[0m 27.869 ms - 83[0m
+Executing (ec1ebb5e-650d-43e8-964c-f0982ff87b88): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m429[0m 23.336 ms - 83[0m
+Executing (761d0380-c9d8-454f-973a-57d35592966b): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m429[0m 19.849 ms - 83[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'admin@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 2;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 2;
+Executing (default): INSERT INTO `deux_facteurs` (`user_id`,`code_empreinte`,`expire_le`,`envoye_le`,`tentatives`,`created_at`,`updated_at`) VALUES (?,?,?,?,?,?,?);
+[0mPOST /api/auth/login [32m200[0m 240.209 ms - 295[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 2;
+Executing (eb507913-7bce-4928-a4d2-afa2e1672c09): START TRANSACTION;
+Executing (eb507913-7bce-4928-a4d2-afa2e1672c09): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 2 FOR UPDATE;
+Executing (eb507913-7bce-4928-a4d2-afa2e1672c09): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (eb507913-7bce-4928-a4d2-afa2e1672c09): COMMIT;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+Executing (default): DELETE FROM `appareils_confiance` WHERE `user_id` = 2 AND `expire_le` <= '2026-11-27 11:04:07'
+Executing (default): SELECT `id` FROM `appareils_confiance` AS `AppareilConfiance` WHERE `AppareilConfiance`.`user_id` = 2 ORDER BY `AppareilConfiance`.`created_at` DESC;
+Executing (default): INSERT INTO `appareils_confiance` (`id`,`user_id`,`cle_empreinte`,`expire_le`,`created_at`) VALUES (DEFAULT,?,?,?,?);
+[0mPOST /api/auth/2fa/verifier [32m200[0m 14.706 ms - 648[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'admin@test.invalid';
+Executing (default): SELECT `id`, `user_id`, `cle_empreinte`, `expire_le`, `created_at` FROM `appareils_confiance` AS `AppareilConfiance` WHERE `AppareilConfiance`.`user_id` = 2 AND `AppareilConfiance`.`cle_empreinte` = '8080924abf08bdf4c9c512b95dd44f127cb78509129712908a79b88b06c77e2c' AND `AppareilConfiance`.`expire_le` > '2026-11-27 11:04:07' LIMIT 1;
+[0mPOST /api/auth/login [32m200[0m 243.988 ms - 512[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'admin@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 229.041 ms - 61[0m
+[0mPOST /api/auth/login [33m400[0m 1.226 ms - 177[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3 AND `User`.`refresh_token` = '<JWT masqué>';
+[0mPOST /api/auth/refresh-token [32m200[0m 4.234 ms - 230[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+[0mPOST /api/auth/logout [32m200[0m 4.195 ms - 62[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3 AND `User`.`refresh_token` = '<JWT masqué>';
+[0mPOST /api/auth/refresh-token [33m403[0m 2.551 ms - 66[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.a@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 3;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 3;
+Executing (default): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+[0mPOST /api/auth/login [32m200[0m 242.776 ms - 296[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (7f9074e6-2a76-4820-b2ca-30ee12073b81): START TRANSACTION;
+Executing (7f9074e6-2a76-4820-b2ca-30ee12073b81): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 3 FOR UPDATE;
+Executing (7f9074e6-2a76-4820-b2ca-30ee12073b81): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (7f9074e6-2a76-4820-b2ca-30ee12073b81): COMMIT;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+[0mPOST /api/auth/2fa/verifier [32m200[0m 10.550 ms - 520[0m
+✅ Serveur email connecté
+Executing (default): SELECT 1+1 AS result
+✅ Base de données connectée
+Executing (default): DELETE FROM `users` WHERE `role` = 'parent' AND `email_verifie` = false AND `actif` = false AND `created_at` < '2026-11-26 11:04:13'
+🚀 Serveur démarré sur http://localhost:3001
+Executing (default): SELECT `cle`, `valeur`, `modifie_par`, `updated_at` FROM `parametres` AS `Parametre` WHERE `Parametre`.`cle` IN ('espace_parents_ouvert', 'creation_comptes_ouverte');
+[0mGET /api/parametres/public [32m200[0m 11.961 ms - 106[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.d@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 7;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 7;
+Executing (default): INSERT INTO `deux_facteurs` (`user_id`,`code_empreinte`,`expire_le`,`envoye_le`,`tentatives`,`created_at`,`updated_at`) VALUES (?,?,?,?,?,?,?);
+[0mPOST /api/auth/login [32m200[0m 289.925 ms - 296[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 7;
+Executing (9b8be55a-b8e6-4c82-a2e5-eefb72d65fc0): START TRANSACTION;
+Executing (9b8be55a-b8e6-4c82-a2e5-eefb72d65fc0): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 7 FOR UPDATE;
+Executing (9b8be55a-b8e6-4c82-a2e5-eefb72d65fc0): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (9b8be55a-b8e6-4c82-a2e5-eefb72d65fc0): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 13.408 ms - 44[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 7;
+Executing (387f9fce-74d4-4831-b16d-dd513b706698): START TRANSACTION;
+Executing (387f9fce-74d4-4831-b16d-dd513b706698): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 7 FOR UPDATE;
+Executing (387f9fce-74d4-4831-b16d-dd513b706698): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (387f9fce-74d4-4831-b16d-dd513b706698): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 9.884 ms - 44[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 7;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 7;
+[0mPOST /api/auth/2fa/renvoyer [33m429[0m 6.298 ms - 84[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 7;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 7;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 7;
+Executing (default): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+[0mPOST /api/auth/2fa/renvoyer [32m200[0m 27.106 ms - 61[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 7;
+Executing (f635ef58-54eb-42b1-8be2-7e056cf9a980): START TRANSACTION;
+Executing (f635ef58-54eb-42b1-8be2-7e056cf9a980): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 7 FOR UPDATE;
+Executing (f635ef58-54eb-42b1-8be2-7e056cf9a980): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (f635ef58-54eb-42b1-8be2-7e056cf9a980): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 9.045 ms - 44[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 7;
+Executing (af953f18-a71c-40d5-9c2c-905a44ed24d0): START TRANSACTION;
+Executing (af953f18-a71c-40d5-9c2c-905a44ed24d0): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 7 FOR UPDATE;
+Executing (af953f18-a71c-40d5-9c2c-905a44ed24d0): UPDATE `deux_facteurs` SET `tentatives`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (af953f18-a71c-40d5-9c2c-905a44ed24d0): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m401[0m 7.453 ms - 44[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 7;
+Executing (503fd584-b29a-4432-8961-ea67ee1b2b6b): START TRANSACTION;
+Executing (503fd584-b29a-4432-8961-ea67ee1b2b6b): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 7 FOR UPDATE;
+Executing (503fd584-b29a-4432-8961-ea67ee1b2b6b): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`tentatives`=?,`bloque_jusqu`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (503fd584-b29a-4432-8961-ea67ee1b2b6b): COMMIT;
+[0mPOST /api/auth/2fa/verifier [33m429[0m 9.017 ms - 83[0m
+✅ Serveur email connecté
+Executing (default): SELECT 1+1 AS result
+✅ Base de données connectée
+Executing (default): DELETE FROM `users` WHERE `role` = 'parent' AND `email_verifie` = false AND `actif` = false AND `created_at` < '2026-11-26 11:05:20'
+🚀 Serveur démarré sur http://localhost:3001
+Executing (default): SELECT `cle`, `valeur`, `modifie_par`, `updated_at` FROM `parametres` AS `Parametre` WHERE `Parametre`.`cle` IN ('espace_parents_ouvert', 'creation_comptes_ouverte');
+[0mGET /api/parametres/public [32m200[0m 7.363 ms - 106[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'super@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 1;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 1;
+Executing (default): INSERT INTO `deux_facteurs` (`user_id`,`code_empreinte`,`expire_le`,`envoye_le`,`tentatives`,`created_at`,`updated_at`) VALUES (?,?,?,?,?,?,?);
+[0mPOST /api/auth/login [32m200[0m 288.272 ms - 295[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+Executing (507cf046-5d04-4d2c-8bbf-19bd878e809f): START TRANSACTION;
+Executing (507cf046-5d04-4d2c-8bbf-19bd878e809f): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 1 FOR UPDATE;
+Executing (507cf046-5d04-4d2c-8bbf-19bd878e809f): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (507cf046-5d04-4d2c-8bbf-19bd878e809f): COMMIT;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+[0mPOST /api/auth/2fa/verifier [32m200[0m 15.890 ms - 526[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.a@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 3;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 3;
+Executing (default): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+[0mPOST /api/auth/login [32m200[0m 254.084 ms - 296[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (376bd96a-cf11-4791-893b-5dc62181b425): START TRANSACTION;
+Executing (376bd96a-cf11-4791-893b-5dc62181b425): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 3 FOR UPDATE;
+Executing (376bd96a-cf11-4791-893b-5dc62181b425): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (376bd96a-cf11-4791-893b-5dc62181b425): COMMIT;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+[0mPOST /api/auth/2fa/verifier [32m200[0m 11.817 ms - 520[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.b@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 4;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 4;
+Executing (default): INSERT INTO `deux_facteurs` (`user_id`,`code_empreinte`,`expire_le`,`envoye_le`,`tentatives`,`created_at`,`updated_at`) VALUES (?,?,?,?,?,?,?);
+[0mPOST /api/auth/login [32m200[0m 248.213 ms - 296[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+Executing (aa941bde-d4ff-497a-a222-6f0f7587b0a5): START TRANSACTION;
+Executing (aa941bde-d4ff-497a-a222-6f0f7587b0a5): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 4 FOR UPDATE;
+Executing (aa941bde-d4ff-497a-a222-6f0f7587b0a5): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (aa941bde-d4ff-497a-a222-6f0f7587b0a5): COMMIT;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+[0mPOST /api/auth/2fa/verifier [32m200[0m 12.894 ms - 520[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'admin2@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 5;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 5;
+Executing (default): INSERT INTO `deux_facteurs` (`user_id`,`code_empreinte`,`expire_le`,`envoye_le`,`tentatives`,`created_at`,`updated_at`) VALUES (?,?,?,?,?,?,?);
+[0mPOST /api/auth/login [32m200[0m 237.363 ms - 295[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 5;
+Executing (3fc5acca-dd2d-479f-9bcd-d29e75fb0c08): START TRANSACTION;
+Executing (3fc5acca-dd2d-479f-9bcd-d29e75fb0c08): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 5 FOR UPDATE;
+Executing (3fc5acca-dd2d-479f-9bcd-d29e75fb0c08): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (3fc5acca-dd2d-479f-9bcd-d29e75fb0c08): COMMIT;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+[0mPOST /api/auth/2fa/verifier [32m200[0m 8.733 ms - 514[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'admin@test.invalid';
+Executing (default): SELECT `id`, `user_id`, `cle_empreinte`, `expire_le`, `created_at` FROM `appareils_confiance` AS `AppareilConfiance` WHERE `AppareilConfiance`.`user_id` = 2 AND `AppareilConfiance`.`cle_empreinte` = '8080924abf08bdf4c9c512b95dd44f127cb78509129712908a79b88b06c77e2c' AND `AppareilConfiance`.`expire_le` > '2026-11-27 11:05:22' LIMIT 1;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+[0mPOST /api/auth/login [32m200[0m 226.580 ms - 512[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): INSERT INTO `enfants` (`id`,`user_id`,`prenom`,`nom`,`date_naissance`,`sexe`,`allergies`,`medicaments`,`medecin_nom`,`medecin_tel`,`actif`,`created_at`,`updated_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?,?);
+[0mPOST /api/enfants [32m201[0m 15.473 ms - 353[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): INSERT INTO `enfants` (`id`,`user_id`,`prenom`,`nom`,`date_naissance`,`sexe`,`allergies`,`medicaments`,`medecin_nom`,`medecin_tel`,`actif`,`created_at`,`updated_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?,?);
+[0mPOST /api/enfants [32m201[0m 5.840 ms - 353[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+Executing (default): INSERT INTO `enfants` (`id`,`user_id`,`prenom`,`nom`,`date_naissance`,`sexe`,`allergies`,`medicaments`,`medecin_nom`,`medecin_tel`,`actif`,`created_at`,`updated_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?,?);
+[0mPOST /api/enfants [32m201[0m 5.971 ms - 352[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mPOST /api/enfants [33m400[0m 3.198 ms - 842[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (8e2bc9c2-de32-469e-b0e7-cc649aed6427): START TRANSACTION;
+Executing (8e2bc9c2-de32-469e-b0e7-cc649aed6427): SELECT `id`, `user_id`, `prenom`, `nom`, `date_naissance`, `sexe`, `groupe`, `allergies`, `medicaments`, `medecin_nom`, `medecin_tel`, `photo`, `actif`, `jours_presence`, `created_at`, `updated_at` FROM `enfants` AS `Enfant` WHERE `Enfant`.`id` = '1' AND `Enfant`.`user_id` = 3 FOR UPDATE;
+Executing (8e2bc9c2-de32-469e-b0e7-cc649aed6427): SELECT `id`, `enfant_id`, `user_id`, `statut`, `date_debut_souhaitee`, `jours_souhaites`, `temps_accueil`, `commentaire_parent`, `preinscription`, `commentaire_admin`, `traite_par`, `date_traitement`, `created_at`, `updated_at` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`enfant_id` = 1 AND `Inscription`.`statut` IN ('en_attente', 'en_cours', 'incomplet', 'liste_attente', 'accepte') LIMIT 1;
+Executing (8e2bc9c2-de32-469e-b0e7-cc649aed6427): INSERT INTO `inscriptions` (`id`,`enfant_id`,`user_id`,`statut`,`date_debut_souhaitee`,`jours_souhaites`,`temps_accueil`,`commentaire_parent`,`preinscription`,`created_at`,`updated_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?);
+Executing (8e2bc9c2-de32-469e-b0e7-cc649aed6427): INSERT INTO `inscription_documents` (`id`,`inscription_id`,`label`,`fichier_path`,`fichier_nom`,`created_at`) VALUES (DEFAULT,?,?,?,?,?);
+Executing (8e2bc9c2-de32-469e-b0e7-cc649aed6427): INSERT INTO `inscription_documents` (`id`,`inscription_id`,`label`,`fichier_path`,`fichier_nom`,`created_at`) VALUES (DEFAULT,?,?,?,?,?);
+Executing (8e2bc9c2-de32-469e-b0e7-cc649aed6427): INSERT INTO `inscription_documents` (`id`,`inscription_id`,`label`,`fichier_path`,`fichier_nom`,`created_at`) VALUES (DEFAULT,?,?,?,?,?);
+Executing (8e2bc9c2-de32-469e-b0e7-cc649aed6427): INSERT INTO `inscription_documents` (`id`,`inscription_id`,`label`,`fichier_path`,`fichier_nom`,`created_at`) VALUES (DEFAULT,?,?,?,?,?);
+Executing (8e2bc9c2-de32-469e-b0e7-cc649aed6427): INSERT INTO `inscription_documents` (`id`,`inscription_id`,`label`,`fichier_path`,`fichier_nom`,`created_at`) VALUES (DEFAULT,?,?,?,?,?);
+Executing (8e2bc9c2-de32-469e-b0e7-cc649aed6427): INSERT INTO `inscription_documents` (`id`,`inscription_id`,`label`,`fichier_path`,`fichier_nom`,`created_at`) VALUES (DEFAULT,?,?,?,?,?);
+Executing (8e2bc9c2-de32-469e-b0e7-cc649aed6427): COMMIT;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`role` IN ('admin', 'super_admin') AND `User`.`actif` = true;
+Executing (default): INSERT INTO `notifications` (`id`,`user_id`,`titre`,`message`,`type`,`code`,`params`,`lue`,`lien`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+Executing (default): INSERT INTO `notifications` (`id`,`user_id`,`titre`,`message`,`type`,`code`,`params`,`lue`,`lien`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+Executing (default): INSERT INTO `notifications` (`id`,`user_id`,`titre`,`message`,`type`,`code`,`params`,`lue`,`lien`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+[0mPOST /api/inscriptions [32m201[0m 84.574 ms - 666[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (58e22045-f670-48e7-a291-79effa525238): START TRANSACTION;
+Executing (58e22045-f670-48e7-a291-79effa525238): SELECT `id`, `user_id`, `prenom`, `nom`, `date_naissance`, `sexe`, `groupe`, `allergies`, `medicaments`, `medecin_nom`, `medecin_tel`, `photo`, `actif`, `jours_presence`, `created_at`, `updated_at` FROM `enfants` AS `Enfant` WHERE `Enfant`.`id` = '1' AND `Enfant`.`user_id` = 3 FOR UPDATE;
+Executing (58e22045-f670-48e7-a291-79effa525238): SELECT `id`, `enfant_id`, `user_id`, `statut`, `date_debut_souhaitee`, `jours_souhaites`, `temps_accueil`, `commentaire_parent`, `preinscription`, `commentaire_admin`, `traite_par`, `date_traitement`, `created_at`, `updated_at` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`enfant_id` = 1 AND `Inscription`.`statut` IN ('en_attente', 'en_cours', 'incomplet', 'liste_attente', 'accepte') LIMIT 1;
+Executing (58e22045-f670-48e7-a291-79effa525238): ROLLBACK;
+[0mPOST /api/inscriptions [33m409[0m 58.963 ms - 102[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mPOST /api/inscriptions [33m400[0m 38.115 ms - 672[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mPOST /api/inscriptions [33m400[0m 27.123 ms - 89[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mPOST /api/documents [33m400[0m 3.581 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mPOST /api/documents [33m400[0m 86.247 ms - 76[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mPOST /api/inscriptions [33m400[0m 34.695 ms - 656[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+Executing (default): SELECT `id`, `enfant_id`, `user_id`, `statut`, `date_debut_souhaitee`, `jours_souhaites`, `temps_accueil`, `commentaire_parent`, `preinscription`, `commentaire_admin`, `traite_par`, `date_traitement`, `created_at`, `updated_at` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`id` = '1';
+Executing (default): UPDATE `inscriptions` SET `statut`=?,`traite_par`=?,`date_traitement`=?,`updated_at`=? WHERE `id` = ?
+Executing (default): SELECT `id`, `user_id`, `prenom`, `nom`, `date_naissance`, `sexe`, `groupe`, `allergies`, `medicaments`, `medecin_nom`, `medecin_tel`, `photo`, `actif`, `jours_presence`, `created_at`, `updated_at` FROM `enfants` AS `Enfant` WHERE `Enfant`.`id` = 1;
+Executing (default): INSERT INTO `notifications` (`id`,`user_id`,`titre`,`message`,`type`,`code`,`params`,`lue`,`lien`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mPATCH /api/inscriptions/1/statut [32m200[0m 16.825 ms - 736[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+[0mPATCH /api/inscriptions/1/statut [33m400[0m 2.992 ms - 328[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 3 AND `Inscription`.`statut` = 'accepte';
+Executing (default): SELECT `id`, `user_id`, `prenom`, `nom`, `date_naissance`, `sexe`, `groupe`, `allergies`, `medicaments`, `medecin_nom`, `medecin_tel`, `photo`, `actif`, `jours_presence`, `created_at`, `updated_at` FROM `enfants` AS `Enfant` WHERE `Enfant`.`id` = 1 AND `Enfant`.`user_id` = 3;
+Executing (default): INSERT INTO `absences` (`id`,`enfant_id`,`user_id`,`date_debut`,`date_fin`,`motif`,`description`,`statut`,`created_at`,`updated_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+Executing (default): SELECT `Absence`.`id`, `Absence`.`enfant_id`, `Absence`.`user_id`, `Absence`.`date_debut`, `Absence`.`date_fin`, `Absence`.`motif`, `Absence`.`description`, `Absence`.`justificatif`, `Absence`.`statut`, `Absence`.`valide_par`, `Absence`.`date_validation`, `Absence`.`created_at`, `Absence`.`updated_at`, `enfant`.`id` AS `enfant.id`, `enfant`.`prenom` AS `enfant.prenom`, `enfant`.`nom` AS `enfant.nom` FROM `absences` AS `Absence` LEFT OUTER JOIN `enfants` AS `enfant` ON `Absence`.`enfant_id` = `enfant`.`id` WHERE `Absence`.`id` = 1;
+[0mPOST /api/absences [32m201[0m 12.989 ms - 409[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 3 AND `Inscription`.`statut` = 'accepte';
+[0mPOST /api/absences [33m400[0m 4.730 ms - 225[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 3 AND `Inscription`.`statut` = 'accepte';
+[0mPUT /api/absences/1 [33m400[0m 4.472 ms - 225[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 2;
+Executing (default): SELECT `id`, `enfant_id`, `user_id`, `date_debut`, `date_fin`, `motif`, `description`, `justificatif`, `statut`, `valide_par`, `date_validation`, `created_at`, `updated_at` FROM `absences` AS `Absence` WHERE `Absence`.`id` = '1';
+Executing (default): UPDATE `absences` SET `statut`=?,`valide_par`=?,`date_validation`=?,`updated_at`=? WHERE `id` = ?
+Executing (default): INSERT INTO `notifications` (`id`,`user_id`,`titre`,`message`,`type`,`code`,`params`,`lue`,`lien`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+[0mPATCH /api/absences/1/valider [32m200[0m 7.668 ms - 56[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 5;
+Executing (default): INSERT INTO `suivi_quotidien` (`id`,`enfant_id`,`date_suivi`,`repas_matin`,`repas_midi`,`repas_gouter`,`humeur`,`biberon_nb`,`biberon_ml`,`biberons`,`selles`,`selles_nb`,`redige_par`,`created_at`,`updated_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?,?,?,?);
+[0mPOST /api/suivi [32m201[0m 6.105 ms - 379[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 5;
+Executing (default): INSERT INTO `suivi_quotidien` (`id`,`enfant_id`,`date_suivi`,`repas_matin`,`repas_midi`,`repas_gouter`,`biberon_nb`,`selles`,`selles_nb`,`redige_par`,`created_at`,`updated_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?);
+[0mPOST /api/suivi [33m409[0m 5.284 ms - 76[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 3 AND `Inscription`.`statut` = 'accepte';
+Executing (default): SELECT `id`, `user_id`, `prenom`, `nom`, `date_naissance`, `sexe`, `groupe`, `allergies`, `medicaments`, `medecin_nom`, `medecin_tel`, `photo`, `actif`, `jours_presence`, `created_at`, `updated_at` FROM `enfants` AS `Enfant` WHERE `Enfant`.`id` = '1' AND `Enfant`.`user_id` = 3;
+Executing (default): SELECT `id`, `enfant_id`, `date_suivi`, `repas_matin`, `repas_midi`, `repas_gouter`, `repas_note`, `sieste_debut`, `sieste_fin`, `sieste_note`, `siestes`, `activites`, `humeur`, `biberon_nb`, `biberon_ml`, `biberons`, `selles`, `selles_nb`, `selles_details`, `temperature`, `note_generale`, `redige_par`, `created_at`, `updated_at` FROM `suivi_quotidien` AS `SuiviQuotidien` WHERE `SuiviQuotidien`.`enfant_id` = '1' ORDER BY `SuiviQuotidien`.`date_suivi` DESC LIMIT 30;
+[0mGET /api/suivi/1 [32m200[0m 6.532 ms - 545[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 4 AND `Inscription`.`statut` = 'accepte';
+[0mGET /api/suivi/1 [33m403[0m 2.970 ms - 121[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 5;
+Executing (default): SELECT `id`, `enfant_id`, `date_presence`, `heure_arrivee`, `heure_depart`, `signe_par`, `note`, `created_at`, `updated_at` FROM `emargements` AS `Emargement` WHERE `Emargement`.`enfant_id` = 1 AND `Emargement`.`date_presence` = '2026-11-27' LIMIT 1;
+Executing (default): INSERT INTO `emargements` (`id`,`enfant_id`,`date_presence`,`heure_arrivee`,`signe_par`,`created_at`,`updated_at`) VALUES (DEFAULT,?,?,?,?,?,?);
+[0mPOST /api/emargements [32m201[0m 4.768 ms - 227[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 5;
+Executing (default): SELECT `id`, `enfant_id`, `date_presence`, `heure_arrivee`, `heure_depart`, `signe_par`, `note`, `created_at`, `updated_at` FROM `emargements` AS `Emargement` WHERE `Emargement`.`enfant_id` = 1 AND `Emargement`.`date_presence` = '2026-11-27' LIMIT 1;
+[0mPOST /api/emargements [33m409[0m 3.738 ms - 79[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 5;
+Executing (default): SELECT `id`, `enfant_id`, `date_presence`, `heure_arrivee`, `heure_depart`, `signe_par`, `note`, `created_at`, `updated_at` FROM `emargements` AS `Emargement` WHERE `Emargement`.`id` = '1';
+Executing (default): UPDATE `emargements` SET `heure_depart`=?,`updated_at`=? WHERE `id` = ?
+[0mPATCH /api/emargements/1 [32m200[0m 4.919 ms - 264[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT `id`, `role`, `actif` FROM `users` AS `User` WHERE `User`.`id` = 2;
+Executing (default): INSERT INTO `messages` (`id`,`expediteur_id`,`destinataire_id`,`sujet`,`contenu`,`lu`,`parent_id`,`piece_jointe`,`piece_jointe_nom`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+Executing (default): INSERT INTO `notifications` (`id`,`user_id`,`titre`,`message`,`type`,`code`,`params`,`lue`,`lien`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+[0mPOST /api/messages [32m201[0m 15.182 ms - 422[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 2;
+Executing (default): SELECT `Message`.`id`, `Message`.`expediteur_id`, `Message`.`destinataire_id`, `Message`.`sujet`, `Message`.`contenu`, `Message`.`lu`, `Message`.`date_lecture`, `Message`.`parent_id`, `Message`.`piece_jointe`, `Message`.`piece_jointe_nom`, `Message`.`created_at`, `reponses`.`id` AS `reponses.id`, `reponses`.`expediteur_id` AS `reponses.expediteur_id`, `reponses`.`destinataire_id` AS `reponses.destinataire_id`, `reponses`.`sujet` AS `reponses.sujet`, `reponses`.`contenu` AS `reponses.contenu`, `reponses`.`lu` AS `reponses.lu`, `reponses`.`date_lecture` AS `reponses.date_lecture`, `reponses`.`parent_id` AS `reponses.parent_id`, `reponses`.`piece_jointe` AS `reponses.piece_jointe`, `reponses`.`piece_jointe_nom` AS `reponses.piece_jointe_nom`, `reponses`.`created_at` AS `reponses.created_at`, `reponses->expediteur`.`id` AS `reponses.expediteur.id`, `reponses->expediteur`.`prenom` AS `reponses.expediteur.prenom`, `reponses->expediteur`.`nom` AS `reponses.expediteur.nom`, `expediteur`.`id` AS `expediteur.id`, `expediteur`.`prenom` AS `expediteur.prenom`, `expediteur`.`nom` AS `expediteur.nom`, `destinataire`.`id` AS `destinataire.id`, `destinataire`.`prenom` AS `destinataire.prenom`, `destinataire`.`nom` AS `destinataire.nom` FROM `messages` AS `Message` LEFT OUTER JOIN `messages` AS `reponses` ON `Message`.`id` = `reponses`.`parent_id` LEFT OUTER JOIN `users` AS `reponses->expediteur` ON `reponses`.`expediteur_id` = `reponses->expediteur`.`id` LEFT OUTER JOIN `users` AS `expediteur` ON `Message`.`expediteur_id` = `expediteur`.`id` LEFT OUTER JOIN `users` AS `destinataire` ON `Message`.`destinataire_id` = `destinataire`.`id` WHERE (`Message`.`expediteur_id` = 2 OR `Message`.`destinataire_id` = 2) AND `Message`.`id` = '1';
+[0mGET /api/messages/1 [32m200[0m 9.532 ms - 560[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+Executing (default): SELECT `Message`.`id`, `Message`.`expediteur_id`, `Message`.`destinataire_id`, `Message`.`sujet`, `Message`.`contenu`, `Message`.`lu`, `Message`.`date_lecture`, `Message`.`parent_id`, `Message`.`piece_jointe`, `Message`.`piece_jointe_nom`, `Message`.`created_at`, `reponses`.`id` AS `reponses.id`, `reponses`.`expediteur_id` AS `reponses.expediteur_id`, `reponses`.`destinataire_id` AS `reponses.destinataire_id`, `reponses`.`sujet` AS `reponses.sujet`, `reponses`.`contenu` AS `reponses.contenu`, `reponses`.`lu` AS `reponses.lu`, `reponses`.`date_lecture` AS `reponses.date_lecture`, `reponses`.`parent_id` AS `reponses.parent_id`, `reponses`.`piece_jointe` AS `reponses.piece_jointe`, `reponses`.`piece_jointe_nom` AS `reponses.piece_jointe_nom`, `reponses`.`created_at` AS `reponses.created_at`, `reponses->expediteur`.`id` AS `reponses.expediteur.id`, `reponses->expediteur`.`prenom` AS `reponses.expediteur.prenom`, `reponses->expediteur`.`nom` AS `reponses.expediteur.nom`, `expediteur`.`id` AS `expediteur.id`, `expediteur`.`prenom` AS `expediteur.prenom`, `expediteur`.`nom` AS `expediteur.nom`, `destinataire`.`id` AS `destinataire.id`, `destinataire`.`prenom` AS `destinataire.prenom`, `destinataire`.`nom` AS `destinataire.nom` FROM `messages` AS `Message` LEFT OUTER JOIN `messages` AS `reponses` ON `Message`.`id` = `reponses`.`parent_id` LEFT OUTER JOIN `users` AS `reponses->expediteur` ON `reponses`.`expediteur_id` = `reponses->expediteur`.`id` LEFT OUTER JOIN `users` AS `expediteur` ON `Message`.`expediteur_id` = `expediteur`.`id` LEFT OUTER JOIN `users` AS `destinataire` ON `Message`.`destinataire_id` = `destinataire`.`id` WHERE (`Message`.`expediteur_id` = 4 OR `Message`.`destinataire_id` = 4) AND `Message`.`id` = '1';
+[0mGET /api/messages/1 [33m404[0m 4.564 ms - 49[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT `id`, `role`, `actif` FROM `users` AS `User` WHERE `User`.`id` = 4;
+[0mPOST /api/messages [33m403[0m 3.640 ms - 56[0m
+[0mGET /uploads/messages/ee29eb981213841bc859b75e2eb6d9d6.pdf?exp=1795788000&sig=<masquée> [32m200[0m 4.539 ms - 61[0m
+[0mGET /uploads/messages/ee29eb981213841bc859b75e2eb6d9d6.pdf [33m403[0m 0.239 ms - 65[0m
+[0mGET /uploads/messages/ee29eb981213841bc859b75e2eb6d9d6.pdf?exp=1795788000&sig=<masquée> [33m403[0m 0.178 ms - 65[0m
+[0mGET /uploads/messages/ee29eb981213841bc859b75e2eb6d9d6.pdf?exp=1795791600&sig=<masquée> [33m403[0m 0.139 ms - 65[0m
+[0mGET /uploads/messages/ee29eb981213841bc859b75e2eb6d9d6.pdf?exp=1795777466&sig=<masquée> [33m403[0m 0.225 ms - 65[0m
+[0mGET /uploads/messages/..%2F..%2F.env [33m403[0m 0.217 ms - 65[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT `id`, `user_id`, `prenom`, `nom`, `date_naissance`, `sexe`, `groupe`, `allergies`, `medicaments`, `medecin_nom`, `medecin_tel`, `photo`, `actif`, `jours_presence`, `created_at`, `updated_at` FROM `enfants` AS `Enfant` WHERE `Enfant`.`id` = '3' AND `Enfant`.`user_id` = 3;
+[0mGET /api/enfants/3 [33m404[0m 3.371 ms - 48[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT `id`, `user_id`, `prenom`, `nom`, `date_naissance`, `sexe`, `groupe`, `allergies`, `medicaments`, `medecin_nom`, `medecin_tel`, `photo`, `actif`, `jours_presence`, `created_at`, `updated_at` FROM `enfants` AS `Enfant` WHERE `Enfant`.`id` = '3' AND `Enfant`.`user_id` = 3;
+[0mPUT /api/enfants/3 [33m404[0m 3.728 ms - 48[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+Executing (default): SELECT `Inscription`.`id`, `Inscription`.`enfant_id`, `Inscription`.`user_id`, `Inscription`.`statut`, `Inscription`.`date_debut_souhaitee`, `Inscription`.`jours_souhaites`, `Inscription`.`temps_accueil`, `Inscription`.`commentaire_parent`, `Inscription`.`preinscription`, `Inscription`.`commentaire_admin`, `Inscription`.`traite_par`, `Inscription`.`date_traitement`, `Inscription`.`created_at`, `Inscription`.`updated_at`, `enfant`.`id` AS `enfant.id`, `enfant`.`user_id` AS `enfant.user_id`, `enfant`.`prenom` AS `enfant.prenom`, `enfant`.`nom` AS `enfant.nom`, `enfant`.`date_naissance` AS `enfant.date_naissance`, `enfant`.`sexe` AS `enfant.sexe`, `enfant`.`groupe` AS `enfant.groupe`, `enfant`.`allergies` AS `enfant.allergies`, `enfant`.`medicaments` AS `enfant.medicaments`, `enfant`.`medecin_nom` AS `enfant.medecin_nom`, `enfant`.`medecin_tel` AS `enfant.medecin_tel`, `enfant`.`photo` AS `enfant.photo`, `enfant`.`actif` AS `enfant.actif`, `enfant`.`jours_presence` AS `enfant.jours_presence`, `enfant`.`created_at` AS `enfant.created_at`, `enfant`.`updated_at` AS `enfant.updated_at`, `parent`.`id` AS `parent.id`, `parent`.`prenom` AS `parent.prenom`, `parent`.`nom` AS `parent.nom`, `parent`.`email` AS `parent.email`, `parent`.`telephone` AS `parent.telephone` FROM `inscriptions` AS `Inscription` LEFT OUTER JOIN `enfants` AS `enfant` ON `Inscription`.`enfant_id` = `enfant`.`id` LEFT OUTER JOIN `users` AS `parent` ON `Inscription`.`user_id` = `parent`.`id` WHERE `Inscription`.`id` = '1' AND `Inscription`.`user_id` = 4;
+[0mGET /api/inscriptions/1 [33m404[0m 4.506 ms - 54[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+Executing (default): SELECT `Enfant`.`id`, `Enfant`.`user_id`, `Enfant`.`prenom`, `Enfant`.`nom`, `Enfant`.`date_naissance`, `Enfant`.`sexe`, `Enfant`.`groupe`, `Enfant`.`allergies`, `Enfant`.`medicaments`, `Enfant`.`medecin_nom`, `Enfant`.`medecin_tel`, `Enfant`.`photo`, `Enfant`.`actif`, `Enfant`.`jours_presence`, `Enfant`.`created_at`, `Enfant`.`updated_at`, `parent`.`id` AS `parent.id`, `parent`.`prenom` AS `parent.prenom`, `parent`.`nom` AS `parent.nom`, `parent`.`email` AS `parent.email` FROM `enfants` AS `Enfant` LEFT OUTER JOIN `users` AS `parent` ON `Enfant`.`user_id` = `parent`.`id` WHERE `Enfant`.`user_id` = 4 AND `Enfant`.`actif` = true ORDER BY `Enfant`.`prenom` ASC;
+[0mGET /api/enfants [32m200[0m 5.952 ms - 467[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mGET /api/users [33m403[0m 2.591 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mGET /api/inscriptions/stats [33m403[0m 2.349 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mGET /api/parametres [33m403[0m 2.847 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mPOST /api/suivi [33m403[0m 2.099 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mGET /api/emargements/2026-11-27 [33m403[0m 2.466 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+[0mPATCH /api/absences/1/valider [33m403[0m 2.438 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 2;
+[0mPATCH /api/inscriptions/1/statut [33m403[0m 2.093 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 2;
+[0mPUT /api/parametres [33m403[0m 2.299 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 2;
+[0mDELETE /api/users/4 [33m403[0m 2.245 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 2;
+[0mPOST /api/galerie/albums [33m403[0m 2.563 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 2;
+[0mGET /api/users/equipe [33m403[0m 2.415 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 2;
+[0mPATCH /api/enfants/1/jours-presence [33m403[0m 2.110 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+Executing (default): INSERT INTO `galerie_albums` (`id`,`titre`,`visible_parents`,`visible_public`,`cree_par`,`created_at`,`updated_at`) VALUES (DEFAULT,?,?,?,?,?,?);
+[0mPOST /api/galerie/albums [32m201[0m 5.547 ms - 219[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+Executing (default): SELECT `id`, `titre`, `description`, `couverture`, `visible_parents`, `visible_public`, `cree_par`, `created_at`, `updated_at` FROM `galerie_albums` AS `GalerieAlbum` WHERE `GalerieAlbum`.`id` = '1';
+Executing (default): INSERT INTO `galerie_photos` (`id`,`album_id`,`chemin_original`,`chemin_web`,`chemin_miniature`,`legende`,`cree_par`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?);
+Executing (default): SELECT `user_id` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`statut` = 'accepte';
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`role` = 'parent' AND `User`.`actif` = true AND `User`.`id` IN (3);
+Executing (default): INSERT INTO `notifications` (`id`,`user_id`,`titre`,`message`,`type`,`code`,`params`,`lue`,`lien`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+[0mPOST /api/galerie/albums/1/photos [32m201[0m 116.911 ms - 638[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+Executing (default): SELECT `id`, `album_id`, `chemin_original`, `chemin_web`, `chemin_miniature`, `legende`, `cree_par`, `created_at` FROM `galerie_photos` AS `GaleriePhoto` WHERE `GaleriePhoto`.`id` = '1';
+Executing (default): SELECT `id`, `user_id`, `prenom`, `nom`, `date_naissance`, `sexe`, `groupe`, `allergies`, `medicaments`, `medecin_nom`, `medecin_tel`, `photo`, `actif`, `jours_presence`, `created_at`, `updated_at` FROM `enfants` AS `Enfant` WHERE `Enfant`.`id` IN (1);
+Executing (default): SELECT `photo_id`, `enfant_id` FROM `photo_enfants` AS `photo_enfants` WHERE `photo_enfants`.`photo_id` = 1;
+Executing (default): INSERT INTO `photo_enfants` (`photo_id`,`enfant_id`) VALUES (1,1);
+[0mPUT /api/galerie/photos/1/enfants [32m200[0m 8.803 ms - 75[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 3 AND `Inscription`.`statut` = 'accepte';
+Executing (default): SELECT `GalerieAlbum`.`id`, `GalerieAlbum`.`titre`, `GalerieAlbum`.`description`, `GalerieAlbum`.`couverture`, `GalerieAlbum`.`visible_parents`, `GalerieAlbum`.`visible_public`, `GalerieAlbum`.`cree_par`, `GalerieAlbum`.`created_at`, `GalerieAlbum`.`updated_at`, `photos`.`id` AS `photos.id`, `photos`.`album_id` AS `photos.album_id`, `photos`.`chemin_original` AS `photos.chemin_original`, `photos`.`chemin_web` AS `photos.chemin_web`, `photos`.`chemin_miniature` AS `photos.chemin_miniature`, `photos`.`legende` AS `photos.legende`, `photos`.`cree_par` AS `photos.cree_par`, `photos`.`created_at` AS `photos.created_at`, `photos->enfants`.`id` AS `photos.enfants.id`, `photos->enfants`.`user_id` AS `photos.enfants.user_id`, `photos->enfants`.`prenom` AS `photos.enfants.prenom`, `photos->enfants`.`nom` AS `photos.enfants.nom`, `photos->enfants`.`date_naissance` AS `photos.enfants.date_naissance`, `photos->enfants`.`sexe` AS `photos.enfants.sexe`, `photos->enfants`.`groupe` AS `photos.enfants.groupe`, `photos->enfants`.`allergies` AS `photos.enfants.allergies`, `photos->enfants`.`medicaments` AS `photos.enfants.medicaments`, `photos->enfants`.`medecin_nom` AS `photos.enfants.medecin_nom`, `photos->enfants`.`medecin_tel` AS `photos.enfants.medecin_tel`, `photos->enfants`.`photo` AS `photos.enfants.photo`, `photos->enfants`.`actif` AS `photos.enfants.actif`, `photos->enfants`.`jours_presence` AS `photos.enfants.jours_presence`, `photos->enfants`.`created_at` AS `photos.enfants.created_at`, `photos->enfants`.`updated_at` AS `photos.enfants.updated_at`, `photos->enfants->consentement`.`id` AS `photos.enfants.consentement.id`, `photos->enfants->consentement`.`consenti` AS `photos.enfants.consentement.consenti` FROM `galerie_albums` AS `GalerieAlbum` LEFT OUTER JOIN `galerie_photos` AS `photos` ON `GalerieAlbum`.`id` = `photos`.`album_id` LEFT OUTER JOIN ( `photo_enfants` AS `photos->enfants->photo_enfants` INNER JOIN `enfants` AS `photos->enfants` ON `photos->enfants`.`id` = `photos->enfants->photo_enfants`.`enfant_id`) ON `photos`.`id` = `photos->enfants->photo_enfants`.`photo_id` LEFT OUTER JOIN `consentements_photo` AS `photos->enfants->consentement` ON `photos->enfants`.`id` = `photos->enfants->consentement`.`enfant_id` WHERE `GalerieAlbum`.`id` = '1';
+Executing (default): SELECT `Enfant`.`id`, `Enfant`.`user_id`, `Enfant`.`prenom`, `Enfant`.`nom`, `Enfant`.`date_naissance`, `Enfant`.`sexe`, `Enfant`.`groupe`, `Enfant`.`allergies`, `Enfant`.`medicaments`, `Enfant`.`medecin_nom`, `Enfant`.`medecin_tel`, `Enfant`.`photo`, `Enfant`.`actif`, `Enfant`.`jours_presence`, `Enfant`.`created_at`, `Enfant`.`updated_at`, `consentement`.`id` AS `consentement.id`, `consentement`.`enfant_id` AS `consentement.enfant_id`, `consentement`.`user_id` AS `consentement.user_id`, `consentement`.`consenti` AS `consentement.consenti`, `consentement`.`date_consentement` AS `consentement.date_consentement`, `consentement`.`ip_adresse` AS `consentement.ip_adresse`, `consentement`.`created_at` AS `consentement.created_at`, `consentement`.`updated_at` AS `consentement.updated_at` FROM `enfants` AS `Enfant` LEFT OUTER JOIN `consentements_photo` AS `consentement` ON `Enfant`.`id` = `consentement`.`enfant_id` WHERE `Enfant`.`user_id` = 3;
+[0mGET /api/galerie/albums/1 [32m200[0m 11.068 ms - 455[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 3 AND `Inscription`.`statut` = 'accepte';
+Executing (default): SELECT `GaleriePhoto`.`id`, `GaleriePhoto`.`album_id`, `GaleriePhoto`.`chemin_original`, `GaleriePhoto`.`chemin_web`, `GaleriePhoto`.`chemin_miniature`, `GaleriePhoto`.`legende`, `GaleriePhoto`.`cree_par`, `GaleriePhoto`.`created_at`, `enfants`.`id` AS `enfants.id`, `enfants`.`user_id` AS `enfants.user_id`, `enfants`.`prenom` AS `enfants.prenom`, `enfants`.`nom` AS `enfants.nom`, `enfants`.`date_naissance` AS `enfants.date_naissance`, `enfants`.`sexe` AS `enfants.sexe`, `enfants`.`groupe` AS `enfants.groupe`, `enfants`.`allergies` AS `enfants.allergies`, `enfants`.`medicaments` AS `enfants.medicaments`, `enfants`.`medecin_nom` AS `enfants.medecin_nom`, `enfants`.`medecin_tel` AS `enfants.medecin_tel`, `enfants`.`photo` AS `enfants.photo`, `enfants`.`actif` AS `enfants.actif`, `enfants`.`jours_presence` AS `enfants.jours_presence`, `enfants`.`created_at` AS `enfants.created_at`, `enfants`.`updated_at` AS `enfants.updated_at`, `enfants->consentement`.`id` AS `enfants.consentement.id`, `enfants->consentement`.`enfant_id` AS `enfants.consentement.enfant_id`, `enfants->consentement`.`user_id` AS `enfants.consentement.user_id`, `enfants->consentement`.`consenti` AS `enfants.consentement.consenti`, `enfants->consentement`.`date_consentement` AS `enfants.consentement.date_consentement`, `enfants->consentement`.`ip_adresse` AS `enfants.consentement.ip_adresse`, `enfants->consentement`.`created_at` AS `enfants.consentement.created_at`, `enfants->consentement`.`updated_at` AS `enfants.consentement.updated_at` FROM `galerie_photos` AS `GaleriePhoto` LEFT OUTER JOIN ( `photo_enfants` AS `enfants->photo_enfants` INNER JOIN `enfants` AS `enfants` ON `enfants`.`id` = `enfants->photo_enfants`.`enfant_id`) ON `GaleriePhoto`.`id` = `enfants->photo_enfants`.`photo_id` LEFT OUTER JOIN `consentements_photo` AS `enfants->consentement` ON `enfants`.`id` = `enfants->consentement`.`enfant_id` WHERE `GaleriePhoto`.`id` = '1';
+[0mGET /api/galerie/photos/1/download [33m403[0m 7.745 ms - 87[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 3 AND `Inscription`.`statut` = 'accepte';
+Executing (default): SELECT `id`, `user_id`, `prenom`, `nom`, `date_naissance`, `sexe`, `groupe`, `allergies`, `medicaments`, `medecin_nom`, `medecin_tel`, `photo`, `actif`, `jours_presence`, `created_at`, `updated_at` FROM `enfants` AS `Enfant` WHERE `Enfant`.`id` = 1 AND `Enfant`.`user_id` = 3;
+Executing (default): INSERT INTO `consentements_photo` (`enfant_id`,`user_id`,`consenti`,`date_consentement`,`ip_adresse`,`created_at`,`updated_at`) VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE `enfant_id`=VALUES(`enfant_id`),`user_id`=VALUES(`user_id`),`consenti`=VALUES(`consenti`),`date_consentement`=VALUES(`date_consentement`),`ip_adresse`=VALUES(`ip_adresse`),`updated_at`=VALUES(`updated_at`);
+[0mPOST /api/galerie/consentement [32m200[0m 6.614 ms - 188[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 3 AND `Inscription`.`statut` = 'accepte';
+Executing (default): SELECT `GalerieAlbum`.`id`, `GalerieAlbum`.`titre`, `GalerieAlbum`.`description`, `GalerieAlbum`.`couverture`, `GalerieAlbum`.`visible_parents`, `GalerieAlbum`.`visible_public`, `GalerieAlbum`.`cree_par`, `GalerieAlbum`.`created_at`, `GalerieAlbum`.`updated_at`, `photos`.`id` AS `photos.id`, `photos`.`album_id` AS `photos.album_id`, `photos`.`chemin_original` AS `photos.chemin_original`, `photos`.`chemin_web` AS `photos.chemin_web`, `photos`.`chemin_miniature` AS `photos.chemin_miniature`, `photos`.`legende` AS `photos.legende`, `photos`.`cree_par` AS `photos.cree_par`, `photos`.`created_at` AS `photos.created_at`, `photos->enfants`.`id` AS `photos.enfants.id`, `photos->enfants`.`user_id` AS `photos.enfants.user_id`, `photos->enfants`.`prenom` AS `photos.enfants.prenom`, `photos->enfants`.`nom` AS `photos.enfants.nom`, `photos->enfants`.`date_naissance` AS `photos.enfants.date_naissance`, `photos->enfants`.`sexe` AS `photos.enfants.sexe`, `photos->enfants`.`groupe` AS `photos.enfants.groupe`, `photos->enfants`.`allergies` AS `photos.enfants.allergies`, `photos->enfants`.`medicaments` AS `photos.enfants.medicaments`, `photos->enfants`.`medecin_nom` AS `photos.enfants.medecin_nom`, `photos->enfants`.`medecin_tel` AS `photos.enfants.medecin_tel`, `photos->enfants`.`photo` AS `photos.enfants.photo`, `photos->enfants`.`actif` AS `photos.enfants.actif`, `photos->enfants`.`jours_presence` AS `photos.enfants.jours_presence`, `photos->enfants`.`created_at` AS `photos.enfants.created_at`, `photos->enfants`.`updated_at` AS `photos.enfants.updated_at`, `photos->enfants->consentement`.`id` AS `photos.enfants.consentement.id`, `photos->enfants->consentement`.`consenti` AS `photos.enfants.consentement.consenti` FROM `galerie_albums` AS `GalerieAlbum` LEFT OUTER JOIN `galerie_photos` AS `photos` ON `GalerieAlbum`.`id` = `photos`.`album_id` LEFT OUTER JOIN ( `photo_enfants` AS `photos->enfants->photo_enfants` INNER JOIN `enfants` AS `photos->enfants` ON `photos->enfants`.`id` = `photos->enfants->photo_enfants`.`enfant_id`) ON `photos`.`id` = `photos->enfants->photo_enfants`.`photo_id` LEFT OUTER JOIN `consentements_photo` AS `photos->enfants->consentement` ON `photos->enfants`.`id` = `photos->enfants->consentement`.`enfant_id` WHERE `GalerieAlbum`.`id` = '1';
+Executing (default): SELECT `Enfant`.`id`, `Enfant`.`user_id`, `Enfant`.`prenom`, `Enfant`.`nom`, `Enfant`.`date_naissance`, `Enfant`.`sexe`, `Enfant`.`groupe`, `Enfant`.`allergies`, `Enfant`.`medicaments`, `Enfant`.`medecin_nom`, `Enfant`.`medecin_tel`, `Enfant`.`photo`, `Enfant`.`actif`, `Enfant`.`jours_presence`, `Enfant`.`created_at`, `Enfant`.`updated_at`, `consentement`.`id` AS `consentement.id`, `consentement`.`enfant_id` AS `consentement.enfant_id`, `consentement`.`user_id` AS `consentement.user_id`, `consentement`.`consenti` AS `consentement.consenti`, `consentement`.`date_consentement` AS `consentement.date_consentement`, `consentement`.`ip_adresse` AS `consentement.ip_adresse`, `consentement`.`created_at` AS `consentement.created_at`, `consentement`.`updated_at` AS `consentement.updated_at` FROM `enfants` AS `Enfant` LEFT OUTER JOIN `consentements_photo` AS `consentement` ON `Enfant`.`id` = `consentement`.`enfant_id` WHERE `Enfant`.`user_id` = 3;
+[0mGET /api/galerie/albums/1 [32m200[0m 8.083 ms - 686[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 3 AND `Inscription`.`statut` = 'accepte';
+Executing (default): SELECT `GaleriePhoto`.`id`, `GaleriePhoto`.`album_id`, `GaleriePhoto`.`chemin_original`, `GaleriePhoto`.`chemin_web`, `GaleriePhoto`.`chemin_miniature`, `GaleriePhoto`.`legende`, `GaleriePhoto`.`cree_par`, `GaleriePhoto`.`created_at`, `enfants`.`id` AS `enfants.id`, `enfants`.`user_id` AS `enfants.user_id`, `enfants`.`prenom` AS `enfants.prenom`, `enfants`.`nom` AS `enfants.nom`, `enfants`.`date_naissance` AS `enfants.date_naissance`, `enfants`.`sexe` AS `enfants.sexe`, `enfants`.`groupe` AS `enfants.groupe`, `enfants`.`allergies` AS `enfants.allergies`, `enfants`.`medicaments` AS `enfants.medicaments`, `enfants`.`medecin_nom` AS `enfants.medecin_nom`, `enfants`.`medecin_tel` AS `enfants.medecin_tel`, `enfants`.`photo` AS `enfants.photo`, `enfants`.`actif` AS `enfants.actif`, `enfants`.`jours_presence` AS `enfants.jours_presence`, `enfants`.`created_at` AS `enfants.created_at`, `enfants`.`updated_at` AS `enfants.updated_at`, `enfants->consentement`.`id` AS `enfants.consentement.id`, `enfants->consentement`.`enfant_id` AS `enfants.consentement.enfant_id`, `enfants->consentement`.`user_id` AS `enfants.consentement.user_id`, `enfants->consentement`.`consenti` AS `enfants.consentement.consenti`, `enfants->consentement`.`date_consentement` AS `enfants.consentement.date_consentement`, `enfants->consentement`.`ip_adresse` AS `enfants.consentement.ip_adresse`, `enfants->consentement`.`created_at` AS `enfants.consentement.created_at`, `enfants->consentement`.`updated_at` AS `enfants.consentement.updated_at` FROM `galerie_photos` AS `GaleriePhoto` LEFT OUTER JOIN ( `photo_enfants` AS `enfants->photo_enfants` INNER JOIN `enfants` AS `enfants` ON `enfants`.`id` = `enfants->photo_enfants`.`enfant_id`) ON `GaleriePhoto`.`id` = `enfants->photo_enfants`.`photo_id` LEFT OUTER JOIN `consentements_photo` AS `enfants->consentement` ON `enfants`.`id` = `enfants->consentement`.`enfant_id` WHERE `GaleriePhoto`.`id` = '1';
+[0mGET /api/galerie/photos/1/download [32m200[0m 12.994 ms - 527[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT `id`, `user_id`, `titre`, `message`, `type`, `code`, `params`, `lue`, `lien`, `created_at` FROM `notifications` AS `Notification` WHERE `Notification`.`user_id` = 3 ORDER BY `Notification`.`created_at` DESC LIMIT 50;
+[0mGET /api/notifications [32m200[0m 5.077 ms - 900[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+Executing (default): SELECT `id`, `user_id`, `titre`, `message`, `type`, `code`, `params`, `lue`, `lien`, `created_at` FROM `notifications` AS `Notification` WHERE `Notification`.`id` = '7' AND `Notification`.`user_id` = 4;
+[0mPATCH /api/notifications/7/lue [33m404[0m 3.070 ms - 55[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT `id`, `user_id`, `titre`, `message`, `type`, `code`, `params`, `lue`, `lien`, `created_at` FROM `notifications` AS `Notification` WHERE `Notification`.`id` = '7' AND `Notification`.`user_id` = 3;
+Executing (default): UPDATE `notifications` SET `lue`=? WHERE `id` = ?
+[0mPATCH /api/notifications/7/lue [32m200[0m 5.741 ms - 57[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+[0mDELETE /api/users/me [33m400[0m 3.405 ms - 168[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+[0mDELETE /api/users/me [33m401[0m 217.251 ms - 52[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 4;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 4 AND `Inscription`.`statut` = 'accepte';
+Executing (default): SELECT `id`, `photo` FROM `enfants` AS `Enfant` WHERE `Enfant`.`user_id` = 4;
+Executing (default): SELECT `id`, `chemin_fichier` FROM `documents` AS `Document` WHERE (`Document`.`user_id` = 4 OR `Document`.`enfant_id` IN (3));
+Executing (default): SELECT `InscriptionDocument`.`id`, `InscriptionDocument`.`fichier_path` FROM `inscription_documents` AS `InscriptionDocument` INNER JOIN `inscriptions` AS `inscription` ON `InscriptionDocument`.`inscription_id` = `inscription`.`id` AND `inscription`.`user_id` = 4;
+Executing (default): SELECT `justificatif` FROM `absences` AS `Absence` WHERE (`Absence`.`user_id` = 4 OR `Absence`.`enfant_id` IN (3));
+Executing (default): SELECT `piece_jointe` FROM `messages` AS `Message` WHERE (`Message`.`expediteur_id` = 4 OR `Message`.`destinataire_id` = 4);
+Executing (28ba1dbe-f1bd-4acc-94b7-54582a904d2b): START TRANSACTION;
+Executing (28ba1dbe-f1bd-4acc-94b7-54582a904d2b): DELETE FROM `users` WHERE `id` = 4
+Executing (28ba1dbe-f1bd-4acc-94b7-54582a904d2b): COMMIT;
+[0mDELETE /api/users/me [32m200[0m 233.252 ms - 107[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 3;
+Executing (default): SELECT count(*) AS `count` FROM `inscriptions` AS `Inscription` WHERE `Inscription`.`user_id` = 3 AND `Inscription`.`statut` = 'accepte';
+Executing (default): UPDATE `users` SET `suppression_demandee_le`=?,`updated_at`=? WHERE `id` = ?
+Executing (default): SELECT `id` FROM `users` AS `User` WHERE `User`.`role` = 'super_admin' AND `User`.`actif` = true;
+Executing (default): INSERT INTO `notifications` (`id`,`user_id`,`titre`,`message`,`type`,`code`,`params`,`lue`,`lien`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+[0mDELETE /api/users/me [32m200[0m 223.584 ms - 155[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 2;
+[0mDELETE /api/users/me [33m403[0m 2.548 ms - 72[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = '5';
+Executing (default): SELECT count(*) AS `count` FROM `messages` AS `Message` WHERE (`Message`.`expediteur_id` = 5 OR `Message`.`destinataire_id` = 5);
+Executing (default): SELECT count(*) AS `count` FROM `documents` AS `Document` WHERE `Document`.`user_id` = 5;
+Executing (default): DELETE FROM `users` WHERE `id` = 5
+[0mDELETE /api/users/5 [32m200[0m 6.125 ms - 57[0m
+✅ Serveur email connecté
+Executing (default): SELECT 1+1 AS result
+✅ Base de données connectée
+Executing (default): DELETE FROM `users` WHERE `role` = 'parent' AND `email_verifie` = false AND `actif` = false AND `created_at` < '2026-11-26 11:05:36'
+🚀 Serveur démarré sur http://localhost:3001
+Executing (default): SELECT `cle`, `valeur`, `modifie_par`, `updated_at` FROM `parametres` AS `Parametre` WHERE `Parametre`.`cle` IN ('espace_parents_ouvert', 'creation_comptes_ouverte');
+[0mGET /api/parametres/public [32m200[0m 8.375 ms - 106[0m
+[0mPOST /api/auth/register [33m400[0m 5.000 ms - 168[0m
+[0mPOST /api/auth/register [33m400[0m 2.416 ms - 481[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.f@test.invalid';
+Executing (default): INSERT INTO `users` (`id`,`email`,`password`,`role`,`prenom`,`nom`,`telephone`,`actif`,`email_verifie`,`token_reset`,`token_expire`,`created_at`,`updated_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?,?,?,?);
+[0mPOST /api/auth/register [32m201[0m 265.665 ms - 221[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`token_reset` = 'c8666c19b3f48eaff4dced26c00a62da3b5c2a8623773c4c8722f3cce9418454' LIMIT 1;
+Executing (default): UPDATE `users` SET `email_verifie`=?,`token_reset`=?,`token_expire`=?,`updated_at`=? WHERE `id` = ?
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`role` IN ('admin', 'super_admin') AND `User`.`actif` = true;
+Executing (default): INSERT INTO `notifications` (`id`,`user_id`,`titre`,`message`,`type`,`code`,`params`,`lue`,`lien`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+Executing (default): INSERT INTO `notifications` (`id`,`user_id`,`titre`,`message`,`type`,`code`,`params`,`lue`,`lien`,`created_at`) VALUES (DEFAULT,?,?,?,?,?,?,?,?,?);
+[0mGET /api/auth/verify-email/c8666c19b3f48eaff4dced26c00a62da3b5c2a8623773c4c8722f3cce9418454 [32m200[0m 19.075 ms - 69[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.f@test.invalid';
+[0mPOST /api/auth/login [33m403[0m 3.446 ms - 92[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'super@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 1;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 1;
+Executing (default): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+[0mPOST /api/auth/login [32m200[0m 248.673 ms - 295[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+Executing (d1765cbf-f1d5-4d5f-9bc7-6e2ca5b46ca5): START TRANSACTION;
+Executing (d1765cbf-f1d5-4d5f-9bc7-6e2ca5b46ca5): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 1 FOR UPDATE;
+Executing (d1765cbf-f1d5-4d5f-9bc7-6e2ca5b46ca5): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (d1765cbf-f1d5-4d5f-9bc7-6e2ca5b46ca5): COMMIT;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+[0mPOST /api/auth/2fa/verifier [32m200[0m 15.946 ms - 526[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = '10';
+Executing (default): UPDATE `users` SET `actif`=?,`updated_at`=? WHERE `id` = ?
+[0mPUT /api/users/10/activer [32m200[0m 17.611 ms - 55[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.f@test.invalid';
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 10;
+Executing (default): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 10;
+Executing (default): INSERT INTO `deux_facteurs` (`user_id`,`code_empreinte`,`expire_le`,`envoye_le`,`tentatives`,`created_at`,`updated_at`) VALUES (?,?,?,?,?,?,?);
+[0mPOST /api/auth/login [32m200[0m 249.387 ms - 298[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 10;
+Executing (974d7bb7-b80b-4597-8374-66c11900fd85): START TRANSACTION;
+Executing (974d7bb7-b80b-4597-8374-66c11900fd85): SELECT `user_id`, `code_empreinte`, `expire_le`, `envoye_le`, `tentatives`, `bloque_jusqu`, `created_at`, `updated_at` FROM `deux_facteurs` AS `DeuxFacteurs` WHERE `DeuxFacteurs`.`user_id` = 10 FOR UPDATE;
+Executing (974d7bb7-b80b-4597-8374-66c11900fd85): UPDATE `deux_facteurs` SET `code_empreinte`=?,`expire_le`=?,`envoye_le`=?,`updated_at`=? WHERE `user_id` = ?
+Executing (974d7bb7-b80b-4597-8374-66c11900fd85): COMMIT;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+[0mPOST /api/auth/2fa/verifier [32m200[0m 9.626 ms - 524[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+Executing (default): INSERT INTO `parametres` (`cle`,`valeur`,`modifie_par`,`updated_at`) VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE `cle`=VALUES(`cle`),`valeur`=VALUES(`valeur`),`modifie_par`=VALUES(`modifie_par`),`updated_at`=VALUES(`updated_at`);
+Executing (default): SELECT `cle`, `valeur`, `modifie_par`, `updated_at` FROM `parametres` AS `Parametre` WHERE `Parametre`.`cle` IN ('espace_parents_ouvert', 'creation_comptes_ouverte');
+[0mPUT /api/parametres [32m200[0m 7.154 ms - 125[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 10;
+[0mGET /api/users/me [33m403[0m 2.375 ms - 114[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 10 AND `User`.`refresh_token` = '<JWT masqué>';
+[0mPOST /api/auth/refresh-token [33m403[0m 3.061 ms - 114[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'parent.f@test.invalid';
+[0mPOST /api/auth/login [33m403[0m 229.060 ms - 114[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'admin@test.invalid';
+Executing (default): SELECT `id`, `user_id`, `cle_empreinte`, `expire_le`, `created_at` FROM `appareils_confiance` AS `AppareilConfiance` WHERE `AppareilConfiance`.`user_id` = 2 AND `AppareilConfiance`.`cle_empreinte` = '8080924abf08bdf4c9c512b95dd44f127cb78509129712908a79b88b06c77e2c' AND `AppareilConfiance`.`expire_le` > '2026-11-27 11:05:38' LIMIT 1;
+Executing (default): UPDATE `users` SET `refresh_token`=?,`updated_at`=? WHERE `id` = ?
+[0mPOST /api/auth/login [32m200[0m 248.528 ms - 512[0m
+[0mGET /api/parametres/public [32m200[0m 0.445 ms - 108[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+Executing (default): INSERT INTO `parametres` (`cle`,`valeur`,`modifie_par`,`updated_at`) VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE `cle`=VALUES(`cle`),`valeur`=VALUES(`valeur`),`modifie_par`=VALUES(`modifie_par`),`updated_at`=VALUES(`updated_at`);
+Executing (default): SELECT `cle`, `valeur`, `modifie_par`, `updated_at` FROM `parametres` AS `Parametre` WHERE `Parametre`.`cle` IN ('espace_parents_ouvert', 'creation_comptes_ouverte');
+[0mPUT /api/parametres [32m200[0m 5.245 ms - 123[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 10;
+Executing (default): SELECT `password` FROM `users` AS `User` WHERE `User`.`id` = 10;
+[0mGET /api/users/me [32m200[0m 3.577 ms - 385[0m
+Executing (default): SELECT `id`, `email`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_expire`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`id` = 1;
+[0mPUT /api/parametres [33m400[0m 4.032 ms - 161[0m
+✅ Serveur email connecté
+Executing (default): SELECT 1+1 AS result
+✅ Base de données connectée
+Executing (default): DELETE FROM `users` WHERE `role` = 'parent' AND `email_verifie` = false AND `actif` = false AND `created_at` < '2026-11-26 11:05:43'
+🚀 Serveur démarré sur http://localhost:3001
+Executing (default): SELECT `cle`, `valeur`, `modifie_par`, `updated_at` FROM `parametres` AS `Parametre` WHERE `Parametre`.`cle` IN ('espace_parents_ouvert', 'creation_comptes_ouverte');
+[0mGET /api/parametres/public [32m200[0m 6.836 ms - 106[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'inconnu@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 6.782 ms - 61[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'inconnu@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 3.875 ms - 61[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'inconnu@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 3.320 ms - 61[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'inconnu@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 2.244 ms - 61[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'inconnu@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 2.507 ms - 61[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'inconnu@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 2.660 ms - 61[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'inconnu@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 2.033 ms - 61[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'inconnu@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 2.884 ms - 61[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'inconnu@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 2.851 ms - 61[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'inconnu@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 2.847 ms - 61[0m
+[0mPOST /api/auth/login [33m429[0m 0.914 ms - 77[0m
+[0mPOST /api/auth/login [33m429[0m 0.275 ms - 77[0m
+✅ Serveur email connecté
+Executing (default): SELECT 1+1 AS result
+✅ Base de données connectée
+Executing (default): DELETE FROM `users` WHERE `role` = 'parent' AND `email_verifie` = false AND `actif` = false AND `created_at` < '2026-11-26 11:05:49'
+🚀 Serveur démarré sur http://localhost:3001
+Executing (default): SELECT `cle`, `valeur`, `modifie_par`, `updated_at` FROM `parametres` AS `Parametre` WHERE `Parametre`.`cle` IN ('espace_parents_ouvert', 'creation_comptes_ouverte');
+[0mGET /api/parametres/public [32m200[0m 9.975 ms - 106[0m
+[0mGET /api/parametres/public [32m200[0m 0.751 ms - 106[0m
+[0mGET /api/parametres/public [32m200[0m 0.386 ms - 106[0m
+[0mPOST /api/auth/login [33m400[0m 2.974 ms - 168[0m
+Executing (default): SELECT `id`, `email`, `password`, `google_id`, `role`, `prenom`, `nom`, `telephone`, `adresse`, `avatar`, `actif`, `suppression_demandee_le`, `email_verifie`, `token_reset`, `token_expire`, `refresh_token`, `created_at`, `updated_at` FROM `users` AS `User` WHERE `User`.`email` = 'x@test.invalid';
+[0mPOST /api/auth/login [33m401[0m 5.000 ms - 61[0m

@@ -10,7 +10,7 @@
 //            children — page protégée (sinon routes enfants via <Outlet />)
 // ============================================================
 
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router';
 import { useParametres } from '../context/ParametresContext';
 import Chargement from '../components/ui/Chargement/Chargement';
 

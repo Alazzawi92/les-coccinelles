@@ -131,7 +131,7 @@ frontend-web/
 
 ## 🔀 ROUTAGE (router/index.jsx)
 
-React Router 6. Les routes sont regroupées par espace, chacune avec son layout
+React Router 7 (paquet `react-router`, mode déclaratif `BrowserRouter`). Les routes sont regroupées par espace, chacune avec son layout
 et ses gardes :
 
 | Espace | Routes | Garde |
@@ -236,7 +236,7 @@ ligne / mise à jour, fenêtre d'installation) : voir `04-FRONTEND-MOBILE.md`.
 | Paquet | Rôle |
 |---|---|
 | react 18 + react-dom | Bibliothèque d'interface |
-| react-router-dom 6 | Routage côté navigateur |
+| react-router 7 | Routage côté navigateur (remplace react-router-dom 6 depuis le 02/12/2026, alerte de sécurité) |
 | axios | Appels à l'API |
 | react-hook-form | Formulaires et validation côté client |
 | react-hot-toast | Notifications visuelles (toasts) |

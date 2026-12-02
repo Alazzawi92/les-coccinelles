@@ -7,7 +7,7 @@
 // ============================================================
 
 import { useState, useEffect } from 'react';
-import { Link, useParams, useNavigate } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router';
 import { useTranslation, Trans } from 'react-i18next';
 import api, { urlFichier } from '../../../services/api';
 import { getLocale } from '../../../i18n';

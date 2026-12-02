@@ -5,7 +5,7 @@
 // fichiers) : tous les champs arrivent en texte, "preinscription" est un JSON.
 // En cas d'erreur, les fichiers déjà enregistrés par multer sont supprimés.
 
-const fs = require('fs');                                      // Suppression des fichiers refusés
+const { supprimerFichiersRecus, fichiersDeLaRequete } = require('../utils/fichiersRecus'); // Suppression des fichiers refusés
 const { body, validationResult } = require('express-validator'); // Règles de validation
 
 // ── Listes de valeurs autorisées (identiques au frontend) ──
@@ -70,7 +70,7 @@ const reglesCreation = [
   body('date_debut_souhaitee')
     .matches(RE_DATE).withMessage('Date de début souhaitée requise (AAAA-MM-JJ)')
     .bail()
-    .custom(v => !isNaN(new Date(`${v}T00:00:00Z`))).withMessage('Date de début invalide')
+    .isISO8601({ strict: true, strictSeparator: true }).withMessage('Date de début invalide') // Date réelle : 30 février refusé
     .bail()
     .custom(v => v >= aujourdhuiParis()).withMessage('La date de début souhaitée ne peut pas être dans le passé'),
 
@@ -124,12 +124,34 @@ const reglesCreation = [
   })
 ];
 
+// ── Pièces justificatives (création ET ajout au dossier) ──
+// Les colonnes inscription_documents.label et .fichier_nom sont des
+// VARCHAR(255) : une valeur plus longue faisait échouer l'enregistrement
+// en cours de route (anomalie AN-03). On refuse donc AVANT toute écriture.
+const LONGUEUR_MAX_PIECE = 255;
+const reglesPieces = [
+  // labels[] : facultatif (repli sur le nom du fichier), un texte non vide par fichier
+  body('labels').optional().custom((valeur, { req }) => {
+    const labels = Array.isArray(valeur) ? valeur : [valeur];                  // Un seul label → tableau
+    if (labels.some(l => typeof l !== 'string' || !l.trim())) throw new Error('Libellé de pièce justificative invalide');
+    if (labels.some(l => l.length > LONGUEUR_MAX_PIECE)) throw new Error(`Libellé de pièce justificative trop long (${LONGUEUR_MAX_PIECE} caractères maximum)`);
+    if (labels.length > (req.files || []).length) throw new Error('Plus de libellés que de fichiers envoyés');
+    return true;
+  }),
+  // Nom d'origine des fichiers (enregistré tel quel dans fichier_nom)
+  body('fichiers').custom((_, { req }) => {
+    if ((req.files || []).some(f => !f.originalname || f.originalname.length > LONGUEUR_MAX_PIECE)) {
+      throw new Error(`Nom de fichier trop long (${LONGUEUR_MAX_PIECE} caractères maximum)`);
+    }
+    return true;
+  })
+];
+
 // Résultat de la validation : 400 + suppression des fichiers déjà reçus
-const verifierResultat = (req, res, next) => {
+const verifierResultat = async (req, res, next) => {
   const erreurs = validationResult(req);
   if (erreurs.isEmpty()) return next();
-  const fichiers = req.files || (req.file ? [req.file] : []);
-  fichiers.forEach(f => fs.unlink(f.path, () => {}));                          // Rien ne reste sur le disque
+  await supprimerFichiersRecus(fichiersDeLaRequete(req));                      // Rien ne reste sur le disque (attendu)
   return res.status(400).json({
     success: false,
     message: erreurs.array()[0].msg,                                           // 1re erreur, lisible
@@ -137,8 +159,21 @@ const verifierResultat = (req, res, next) => {
   });
 };
 
+// ── Changement de statut par le super admin (anomalie AN-06) ──
+// Mêmes valeurs que l'ENUM de inscriptions.statut : une valeur inconnue
+// est refusée en 400 au lieu de remonter en erreur 500 depuis MySQL.
+const STATUTS_INSCRIPTION = ['en_attente', 'en_cours', 'incomplet', 'accepte', 'refuse', 'liste_attente'];
+const reglesStatut = [
+  body('statut').isIn(STATUTS_INSCRIPTION).withMessage(`Statut invalide (valeurs possibles : ${STATUTS_INSCRIPTION.join(', ')})`),
+  body('commentaire_admin').optional({ nullable: true }).isString().withMessage('Commentaire invalide')
+    .bail().isLength({ max: 2000 }).withMessage('Commentaire trop long (2000 caractères maximum)')
+];
+
 module.exports = {
-  validerCreationInscription: [...reglesCreation, verifierResultat],
+  validerCreationInscription: [...reglesCreation, ...reglesPieces, verifierResultat],
+  validerAjoutPieces:         [...reglesPieces, verifierResultat],
+  validerStatut:              [...reglesStatut, verifierResultat],
+  STATUTS_INSCRIPTION,
   nirValide,
   aujourdhuiParis
 };

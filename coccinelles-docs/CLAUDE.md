@@ -26,7 +26,7 @@ système de design pour Figma : `10-SYSTEME-DESIGN.md`.
 
 | Couche | Technologie |
 |--------|-------------|
-| Frontend Web | React 18 + React Router 6 |
+| Frontend Web | React 18 + React Router 7 (paquet `react-router`) |
 | Frontend Mobile | PWA (manifest + service worker Workbox) |
 | Styles | CSS + Variables CSS, thème clair / sombre (PAS de Tailwind) |
 | Backend | Node.js + Express |

@@ -10,7 +10,7 @@
 // ============================================================
 
 import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router';
 import { useTranslation, Trans } from 'react-i18next';
 import api from '../../../services/api';
 import { getLocale } from '../../../i18n';

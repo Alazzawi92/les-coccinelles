@@ -8,7 +8,7 @@ const Emargement = sequelize.define('Emargement', {
   date_presence: { type: DataTypes.DATEONLY, allowNull: false },
   heure_arrivee: { type: DataTypes.TIME },                  // Heure d'arrivée (nullable avant pointage)
   heure_depart:  { type: DataTypes.TIME },                  // Heure de départ (nullable avant départ)
-  signe_par:     { type: DataTypes.INTEGER, allowNull: false }, // Admin qui a pointé
+  signe_par:     { type: DataTypes.INTEGER, allowNull: true },  // Admin qui a pointé (NULL si son compte a été supprimé, migration 011)
   note:          { type: DataTypes.TEXT }
 }, {
   tableName:  'emargements',

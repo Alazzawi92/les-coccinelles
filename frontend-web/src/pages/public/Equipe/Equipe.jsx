@@ -7,7 +7,7 @@
 //            parents et équipe connectés → cartes avec photos.
 // ============================================================
 
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useTranslation, Trans } from 'react-i18next';
 import { BACKEND_URL } from '../../../services/api';
 import useMembresEquipe, { photoMembre } from '../../../hooks/useMembresEquipe';

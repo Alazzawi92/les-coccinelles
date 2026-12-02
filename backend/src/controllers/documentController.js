@@ -1,7 +1,11 @@
 // Contrôleur documents — Les Coccinelles
 const path = require('path');
 const fs   = require('fs');
-const { Document, User } = require('../models');
+const { Document, User, Enfant, Inscription } = require('../models');
+const { supprimerFichiersRecus } = require('../utils/fichiersRecus'); // Fichier refusé supprimé avant la réponse
+
+// Valeurs de documents.categorie (ENUM)
+const CATEGORIES = ['identite', 'medical', 'caf', 'autre'];
 const { creerNotification } = require('../services/notification.service');
 const { succes, erreur, cree } = require('../utils/response');
 
@@ -19,15 +23,28 @@ const uploader = async (req, res) => {
   try {
     if (!req.file) return erreur(res, 'Aucun fichier reçu', 400);
 
+    // Un parent ne rattache un document qu'à SON enfant ou SA demande
+    // (sinon le document apparaîtrait dans le dossier d'une autre famille)
+    const refuser = async (message, status) => { await supprimerFichiersRecus(req.file); return erreur(res, message, status); };
+    const enfantId      = req.body.enfant_id ? Number(req.body.enfant_id) : null;
+    const inscriptionId = req.body.inscription_id ? Number(req.body.inscription_id) : null;
+    if ([enfantId, inscriptionId].some(v => v !== null && !(Number.isInteger(v) && v > 0))) return refuser('Identifiant invalide', 400);
+    const categorie = req.body.categorie || 'autre';
+    if (!CATEGORIES.includes(categorie)) return refuser('Catégorie invalide', 400);
+    if (req.user.role === 'parent') {
+      if (enfantId && !(await Enfant.count({ where: { id: enfantId, user_id: req.user.id } }))) return refuser('Enfant non trouvé', 404);
+      if (inscriptionId && !(await Inscription.count({ where: { id: inscriptionId, user_id: req.user.id } }))) return refuser('Inscription non trouvée', 404);
+    }
+
     const document = await Document.create({
       user_id:        req.user.id,
-      enfant_id:      req.body.enfant_id || null,
-      inscription_id: req.body.inscription_id || null,
+      enfant_id:      enfantId,
+      inscription_id: inscriptionId,
       nom_fichier:    req.file.originalname,
       chemin_fichier: `/uploads/documents/${req.file.filename}`,
       type_mime:      req.file.mimetype,
       taille:         req.file.size,
-      categorie:      req.body.categorie || 'autre',
+      categorie,
       description:    req.body.description || null
     });
 
