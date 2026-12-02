@@ -13,7 +13,7 @@
 |---|---|---|
 | Base MariaDB | Migrations **011** (intégrité, `CHECK`) et **012** (collation), table technique `schema_migrations` | Suppression d'un compte de l'équipe = perte de données des enfants (AN-02) |
 | Backend (AlwaysData) | Code corrigé + dépendances : `nodemailer` 6 → 10, `sharp` 0.32 → 0.35, `express` 4.22.3… | — |
-| Backend : version de Node | **Node ≥ 20.9 obligatoire** (`engines` du `package.json` ; exigé par `nodemailer` 10 et `sharp` 0.35) | Le serveur ne démarre pas ou les e-mails / images échouent |
+| Backend : version de Node | **Node ≥ 20.9 obligatoire** — production : **v24.22.3**, compatible (relevé du 02/12/2026) (`engines` du `package.json` ; exigé par `nodemailer` 10 et `sharp` 0.35) | Le serveur ne démarre pas ou les e-mails / images échouent |
 | Backend : nouvelle variable | `TRUST_PROXY=1` **[À confirmer]** : seulement si l'API est derrière le proxy d'AlwaysData | Limitation de débit partagée par tous les visiteurs (ou IP falsifiable si activée sans proxy) |
 | Frontend (Vercel) | Intercepteur Axios (401 `JETON_INVALIDE`), HSTS dans `vercel.json`, plus de source maps | — |
 
@@ -57,8 +57,14 @@ SELECT COUNT(*) FROM (SELECT LOWER(email) e FROM users GROUP BY e HAVING COUNT(*
 Si l'une des colonnes 001 à 010 manque, **ne pas** utiliser `reference 010` : appliquer d'abord
 la migration manquante à la main, comme avant.
 
-Côté AlwaysData (interface d'administration) : relever la version de Node.js du site **[À confirmer]**.
-Si elle est inférieure à 20.9, la passer en Node 20 (ou 22) **avant** l'étape 5.
+Côté AlwaysData : version de Node.js du site. **Relevée le 02/12/2026 : v24.22.3** (version par défaut
+du compte, commande `node -v` en SSH ; le site n'a pas de version propre). Elle est **compatible**
+(minimum 20.9). Remarque : la campagne DP-10 a testé l'API sous Node 20.20.2, et non sous Node 24 ;
+les vérifications n° 2 (e-mail, `nodemailer`) et n° 4 (photo, `sharp`) de l'étape 7 valident ce point.
+**Recommandé** : fixer la version dans la configuration du site (Web → Sites → Modifier →
+Version de Node.js = 24), pour qu'un changement du réglage par défaut du compte ne modifie pas
+la version de l'API sans prévenir. Après ce réglage, redémarrer le site avec l'ancien code
+et contrôler `/health` avant toute mise à jour.
 
 ## 3. Sauvegardes
 
