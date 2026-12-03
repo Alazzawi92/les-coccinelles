@@ -1,0 +1,7 @@
+total emails captés : 18
+14 × Votre code de connexion — Les Coccinelles
+1 × Votre compte est activé — Les Coccinelles
+1 × Votre compte est en attente de validation — Les Coccinelles
+1 × Confirmez votre adresse email — Les Coccinelles
+1 × Inscription de EnfantA1 Fictif — Les Coccinelles
+destinataires : @test.invalid

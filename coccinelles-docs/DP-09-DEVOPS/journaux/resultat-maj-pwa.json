@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-26T21:57:11.069Z",
+  "a_sw": {
+    "actif": true,
+    "controle": true
+  },
+  "a_controle": true,
+  "a_script": "/static/js/main.1c5ed416.js",
+  "a_cache": {
+    "workbox-precache-v2-http://localhost:3106/": [
+      "/index.html?__WB_REVISION__=961f8db87b9de2ae4cbc466ae862e668",
+      "/static/css/main.f7332c61.css",
+      "/static/js/main.1c5ed416.js"
+    ],
+    "coccinelles-fichiers-publics": []
+  },
+  "a_version": "v1.3.0",
+  "a_bandeau": false,
+  "b_bandeau": true,
+  "b_texte": "✨ Une nouvelle version de l'application est disponible. Plus tard Mettre à jour",
+  "b_attente": {
+    "waiting": true,
+    "active": true
+  },
+  "b_script_avant_clic": "/static/js/main.1c5ed416.js",
+  "c_script": "/static/js/main.41134449.js",
+  "c_bandeau": false,
+  "c_cache": {
+    "workbox-precache-v2-http://localhost:3106/": [
+      "/static/css/main.f7332c61.css",
+      "/index.html?__WB_REVISION__=77889d851b3bafc9dcc4b3d2eca37c7f",
+      "/static/js/main.41134449.js"
+    ],
+    "coccinelles-fichiers-publics": []
+  },
+  "c_sw": {
+    "waiting": false,
+    "active": true
+  }
+}

@@ -1,0 +1,270 @@
+✅ Serveur email connecté
+✅ Base de données connectée
+🚀 Serveur démarré sur http://localhost:3001
+GET /health 200 2.674 ms - 65
+POST /api/auth/login 200 400.135 ms - 296
+POST /api/auth/2fa/verifier 200 21.904 ms - 520
+POST /api/auth/2fa/verifier 400 11.568 ms - 74
+POST /api/auth/login 401 318.273 ms - 61
+GET /api/users/me 200 7.668 ms - 384
+GET /api/users/me 401 0.818 ms - 63
+GET /api/users/me 403 1.467 ms - 55
+GET /api/users/me 403 1.472 ms - 55
+GET /api/users/me 403 1.322 ms - 55
+GET /api/users/me 403 0.706 ms - 55
+POST /api/auth/login 200 369.301 ms - 296
+POST /api/auth/2fa/verifier 401 12.522 ms - 44
+POST /api/auth/2fa/verifier 401 19.115 ms - 44
+POST /api/auth/2fa/verifier 401 12.694 ms - 44
+POST /api/auth/2fa/verifier 401 9.716 ms - 44
+POST /api/auth/2fa/verifier 429 16.359 ms - 83
+POST /api/auth/2fa/verifier 429 12.350 ms - 83
+POST /api/auth/login 429 302.727 ms - 83
+POST /api/auth/login 200 390.108 ms - 296
+POST /api/auth/2fa/verifier 401 80.763 ms - 44
+POST /api/auth/2fa/verifier 401 116.567 ms - 44
+POST /api/auth/2fa/verifier 401 114.820 ms - 44
+POST /api/auth/2fa/verifier 401 107.767 ms - 44
+POST /api/auth/2fa/verifier 429 101.945 ms - 83
+POST /api/auth/2fa/verifier 429 87.646 ms - 83
+POST /api/auth/2fa/verifier 429 76.975 ms - 83
+POST /api/auth/2fa/verifier 429 56.109 ms - 83
+POST /api/auth/2fa/verifier 429 50.491 ms - 83
+POST /api/auth/2fa/verifier 429 43.010 ms - 83
+POST /api/auth/login 200 405.571 ms - 295
+POST /api/auth/2fa/verifier 200 34.274 ms - 649
+POST /api/auth/login 200 281.612 ms - 513
+POST /api/auth/login 401 289.035 ms - 61
+POST /api/auth/login 400 1.341 ms - 177
+POST /api/auth/refresh-token 200 5.902 ms - 230
+POST /api/auth/logout 200 6.294 ms - 62
+POST /api/auth/refresh-token 403 5.316 ms - 66
+POST /api/auth/login 200 580.967 ms - 296
+POST /api/auth/2fa/verifier 200 18.208 ms - 520
+POST /api/auth/login 429 0.868 ms - 77
+✅ Serveur email connecté
+✅ Base de données connectée
+🚀 Serveur démarré sur http://localhost:3001
+GET /health 200 3.682 ms - 65
+POST /api/auth/login 200 445.424 ms - 296
+POST /api/auth/2fa/verifier 401 24.565 ms - 44
+POST /api/auth/2fa/verifier 401 18.828 ms - 44
+POST /api/auth/2fa/renvoyer 429 7.937 ms - 84
+POST /api/auth/2fa/renvoyer 200 73.841 ms - 61
+POST /api/auth/2fa/verifier 401 13.889 ms - 44
+POST /api/auth/2fa/verifier 401 13.851 ms - 44
+POST /api/auth/2fa/verifier 429 11.953 ms - 83
+✅ Serveur email connecté
+✅ Base de données connectée
+🚀 Serveur démarré sur http://localhost:3001
+POST /api/auth/login 200 451.287 ms - 295
+POST /api/auth/2fa/verifier 200 29.440 ms - 532
+POST /api/auth/login 200 399.795 ms - 296
+POST /api/auth/2fa/verifier 200 22.764 ms - 520
+POST /api/auth/login 200 345.961 ms - 296
+POST /api/auth/2fa/verifier 200 13.052 ms - 520
+POST /api/auth/login 200 350.622 ms - 295
+POST /api/auth/2fa/verifier 200 16.615 ms - 515
+POST /api/auth/login 200 306.152 ms - 513
+POST /api/enfants 201 17.009 ms - 353
+POST /api/enfants 201 11.413 ms - 353
+POST /api/enfants 201 6.566 ms - 352
+POST /api/enfants 400 4.269 ms - 842
+POST /api/inscriptions 201 235.237 ms - 668
+POST /api/inscriptions 409 44.808 ms - 102
+POST /api/inscriptions 400 30.297 ms - 672
+POST /api/inscriptions 400 18.207 ms - 89
+POST /api/documents 400 6.989 ms - 72
+POST /api/documents 400 82.836 ms - 76
+Erreur création inscription : Data too long for column 'label' at row 1
+POST /api/inscriptions 500 57.013 ms - 71
+PATCH /api/inscriptions/1/statut 200 69.648 ms - 736
+PATCH /api/inscriptions/1/statut 500 10.011 ms - 65
+POST /api/absences 201 25.246 ms - 409
+POST /api/absences 400 7.223 ms - 225
+PUT /api/absences/1 200 9.234 ms - 341
+PATCH /api/absences/1/valider 200 10.283 ms - 56
+POST /api/suivi 201 7.609 ms - 379
+POST /api/suivi 409 9.035 ms - 76
+GET /api/suivi/1 200 13.588 ms - 545
+GET /api/suivi/1 403 5.594 ms - 121
+POST /api/emargements 201 14.770 ms - 227
+POST /api/emargements 409 6.195 ms - 79
+PATCH /api/emargements/1 200 11.703 ms - 264
+POST /api/messages 201 18.871 ms - 424
+GET /api/messages/1 200 14.344 ms - 561
+GET /api/messages/1 404 8.252 ms - 49
+POST /api/messages 201 5.903 ms - 258
+GET /uploads/messages/5b407cd1b43c079ef9bdf4101d1b6957.pdf?exp=1795737600&sig=<masquée> 200 15.211 ms - 61
+GET /uploads/messages/5b407cd1b43c079ef9bdf4101d1b6957.pdf 403 0.861 ms - 65
+GET /uploads/messages/5b407cd1b43c079ef9bdf4101d1b6957.pdf?exp=1795737600&sig=<masquée> 403 0.320 ms - 65
+GET /uploads/messages/5b407cd1b43c079ef9bdf4101d1b6957.pdf?exp=1795741200&sig=<masquée> 403 0.281 ms - 65
+GET /uploads/messages/5b407cd1b43c079ef9bdf4101d1b6957.pdf?exp=1795726821&sig=<masquée> 403 0.374 ms - 65
+GET /uploads/messages/..%2F..%2F.env 403 0.247 ms - 65
+GET /api/enfants/3 404 4.676 ms - 48
+PUT /api/enfants/3 404 6.386 ms - 48
+GET /api/inscriptions/1 404 8.928 ms - 54
+GET /api/enfants 200 5.475 ms - 467
+GET /api/users 403 5.912 ms - 72
+GET /api/inscriptions/stats 403 2.919 ms - 72
+GET /api/parametres 403 3.528 ms - 72
+POST /api/suivi 403 4.577 ms - 72
+GET /api/emargements/2026-11-26 403 4.480 ms - 72
+PATCH /api/absences/1/valider 403 7.255 ms - 72
+PATCH /api/inscriptions/1/statut 403 6.025 ms - 72
+PUT /api/parametres 403 5.898 ms - 72
+DELETE /api/users/4 403 7.071 ms - 72
+POST /api/galerie/albums 403 4.934 ms - 72
+GET /api/users/equipe 403 4.928 ms - 72
+PATCH /api/enfants/1/jours-presence 403 5.645 ms - 72
+POST /api/galerie/albums 201 7.913 ms - 219
+POST /api/galerie/albums/1/photos 201 190.554 ms - 638
+PUT /api/galerie/photos/1/enfants 200 46.920 ms - 75
+GET /api/galerie/albums/1 200 28.475 ms - 455
+GET /api/galerie/photos/1/download 403 12.118 ms - 87
+POST /api/galerie/consentement 200 9.885 ms - 188
+GET /api/galerie/albums/1 200 12.641 ms - 686
+GET /api/galerie/photos/1/download 200 20.344 ms - 527
+GET /api/notifications 200 7.748 ms - 900
+PATCH /api/notifications/8/lue 404 5.467 ms - 55
+PATCH /api/notifications/8/lue 200 7.590 ms - 57
+DELETE /api/users/me 400 17.532 ms - 168
+DELETE /api/users/me 401 321.868 ms - 52
+DELETE /api/users/me 200 331.957 ms - 107
+DELETE /api/users/me 200 339.145 ms - 155
+DELETE /api/users/me 403 4.015 ms - 72
+DELETE /api/users/5 200 9.169 ms - 57
+✅ Serveur email connecté
+✅ Base de données connectée
+🚀 Serveur démarré sur http://localhost:3001
+POST /api/auth/register 400 32.481 ms - 168
+POST /api/auth/register 400 4.791 ms - 481
+POST /api/auth/register 201 366.642 ms - 221
+GET /api/auth/verify-email/<jeton masqué> 200 83.672 ms - 69
+POST /api/auth/login 403 5.558 ms - 92
+POST /api/auth/login 200 347.143 ms - 295
+POST /api/auth/2fa/verifier 200 19.381 ms - 532
+PUT /api/users/10/activer 200 65.379 ms - 55
+POST /api/auth/login 200 354.452 ms - 298
+POST /api/auth/2fa/verifier 200 15.839 ms - 524
+PUT /api/parametres 200 13.567 ms - 125
+GET /api/users/me 403 4.466 ms - 114
+POST /api/auth/refresh-token 403 4.620 ms - 114
+POST /api/auth/login 403 279.615 ms - 114
+POST /api/auth/login 200 313.387 ms - 513
+GET /api/parametres/public 200 1.396 ms - 108
+PUT /api/parametres 200 8.104 ms - 123
+GET /api/users/me 200 4.831 ms - 385
+PUT /api/parametres 400 4.069 ms - 161
+✅ Serveur email connecté
+✅ Base de données connectée
+🚀 Serveur démarré sur http://localhost:3001
+POST /api/auth/login 401 13.831 ms - 61
+POST /api/auth/login 401 3.973 ms - 61
+POST /api/auth/login 401 3.797 ms - 61
+POST /api/auth/login 401 5.433 ms - 61
+POST /api/auth/login 401 3.010 ms - 61
+POST /api/auth/login 401 3.700 ms - 61
+POST /api/auth/login 401 2.938 ms - 61
+POST /api/auth/login 401 1.967 ms - 61
+POST /api/auth/login 401 3.577 ms - 61
+POST /api/auth/login 401 2.499 ms - 61
+POST /api/auth/login 429 0.504 ms - 77
+POST /api/auth/login 429 0.413 ms - 77
+✅ Serveur email connecté
+✅ Base de données connectée
+🚀 Serveur démarré sur http://localhost:3001
+GET /api/parametres/public 200 11.416 ms - 106
+GET /api/parametres/public 200 0.634 ms - 106
+POST /api/auth/login 400 3.668 ms - 168
+POST /api/auth/login 401 5.986 ms - 61
+✅ Serveur email connecté
+✅ Base de données connectée
+🚀 Serveur démarré sur http://localhost:3001
+✅ Serveur email connecté
+✅ Base de données connectée
+🚀 Serveur démarré sur http://localhost:3001
+GET /api/cms/pages/accueil 404 14.473 ms - 47
+GET /api/parametres/public 200 15.506 ms - 106
+GET /api/parametres/public 200 1.378 ms - 106
+GET /api/cms/pages/accueil 404 6.167 ms - 47
+GET /api/parametres/public 200 0.320 ms - 106
+GET /api/cms/pages/accueil 404 3.405 ms - 47
+GET /api/cms/pages/presentation 404 6.162 ms - 47
+GET /api/documentation 200 14.301 ms - 46
+GET /api/partenaires 200 64.921 ms - 46
+GET /api/fermetures 200 59.065 ms - 46
+GET /api/parametres/public 200 0.597 ms - 106
+GET /api/equipe 200 6.397 ms - 46
+GET /api/parametres/public 200 0.521 ms - 106
+GET /api/documentation 200 18.141 ms - 46
+GET /api/cms/pages/presentation 404 18.479 ms - 47
+GET /api/fermetures 200 19.033 ms - 46
+GET /api/partenaires 200 17.714 ms - 46
+GET /api/equipe 200 14.322 ms - 46
+GET /api/parametres/public 200 0.382 ms - 106
+GET /api/documentation 200 10.738 ms - 46
+GET /api/cms/pages/presentation 404 10.040 ms - 47
+GET /api/fermetures 200 9.495 ms - 46
+GET /api/equipe 200 8.311 ms - 46
+GET /api/partenaires 200 7.827 ms - 46
+GET /api/parametres/public 200 0.443 ms - 106
+GET /api/parametres/public 200 0.463 ms - 106
+GET /api/parametres/public 200 0.518 ms - 106
+GET /api/parametres/public 200 0.878 ms - 106
+GET /api/cms/pages/accueil 404 13.596 ms - 47
+GET /api/parametres/public 200 0.304 ms - 106
+GET /api/cms/pages/accueil 404 2.713 ms - 47
+GET /api/parametres/public 200 0.290 ms - 106
+GET /api/cms/pages/accueil 404 2.617 ms - 47
+GET /api/cms/pages/presentation 404 6.767 ms - 47
+GET /api/documentation 200 5.713 ms - 46
+GET /api/fermetures 200 13.353 ms - 46
+GET /api/parametres/public 200 0.220 ms - 106
+GET /api/partenaires 200 5.594 ms - 46
+GET /api/equipe 200 5.135 ms - 46
+GET /api/parametres/public 200 0.442 ms - 106
+GET /api/parametres/public 200 0.474 ms - 106
+GET /api/cms/pages/accueil 404 6.447 ms - 47
+GET /api/cms/pages/presentation 404 8.466 ms - 47
+GET /api/documentation 200 7.762 ms - 46
+GET /api/parametres/public 200 0.287 ms - 106
+GET /api/fermetures 200 6.532 ms - 46
+GET /api/equipe 200 3.149 ms - 46
+GET /api/partenaires 200 1.850 ms - 46
+POST /api/auth/login 200 421.731 ms - 296
+POST /api/auth/2fa/verifier 200 34.203 ms - 520
+GET /api/parametres/public 200 0.342 ms - 106
+GET /api/cms/pages/accueil 404 4.247 ms - 47
+GET /api/parametres/public 200 0.545 ms - 106
+GET /api/users/me 200 14.281 ms - 406
+GET /api/notifications 200 36.961 ms - 899
+GET /api/enfants 200 40.053 ms - 891
+GET /api/inscriptions/acces 200 33.681 ms - 58
+GET /api/notifications 200 5.670 ms - 899
+GET /api/suivi/1/2026-11-26 404 15.889 ms - 58
+GET /api/parametres/public 200 0.434 ms - 106
+GET /api/users/me 200 6.761 ms - 406
+GET /api/enfants 200 14.326 ms - 891
+GET /api/notifications 200 18.665 ms - 899
+GET /api/inscriptions/acces 200 14.202 ms - 58
+GET /api/inscriptions 200 16.590 ms - 1667
+GET /api/parametres/public 200 0.647 ms - 106
+GET /api/users/me 200 6.368 ms - 406
+GET /api/notifications 200 6.510 ms - 899
+GET /api/inscriptions/acces 200 4.841 ms - 58
+GET /api/enfants/1 200 6.620 ms - 382
+GET /api/suivi/1 200 11.155 ms - 46
+GET /api/parametres/public 200 0.362 ms - 106
+GET /api/users/me 200 10.259 ms - 406
+GET /api/cms/pages/accueil 404 3.526 ms - 47
+GET /api/parametres/public 200 0.465 ms - 106
+GET /api/users/me 200 5.642 ms - 406
+GET /api/inscriptions/acces 200 9.625 ms - 58
+GET /api/notifications 200 6.837 ms - 899
+GET /api/galerie/consentement 200 17.282 ms - 969
+GET /api/galerie/albums 200 18.516 ms - 46
+GET /api/parametres/public 200 0.479 ms - 106
+GET /api/users/me 200 6.372 ms - 406
+GET /api/notifications 200 5.304 ms - 899
+GET /api/inscriptions/acces 200 3.923 ms - 58
