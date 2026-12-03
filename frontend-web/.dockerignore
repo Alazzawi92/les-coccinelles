@@ -1,0 +1,9 @@
+# Fichiers exclus de l'image Docker du frontend
+# - node_modules : réinstallés DANS l'image (paquets Linux), jamais copiés depuis Windows
+# - build : généré par « npm run build », inutile au serveur de développement
+# - .env : jamais dans une image (en développement, le dossier est monté par docker-compose)
+node_modules
+build
+.env
+.env.*
+*.log

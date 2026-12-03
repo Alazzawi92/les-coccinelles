@@ -1,7 +1,13 @@
 # Docker Compose — Les Coccinelles
 # Lance : MySQL + Backend + Frontend en un seul commande
-
-version: '3.8'
+#
+# Démarrer : docker compose up -d   ·   Arrêter : docker compose stop
+# (jamais « down -v » : supprimerait le volume mysql_data = la base de dev)
+# Après un changement de dépendances (package.json), Docker Compose v5 sous
+# Windows refuse « up --build » (autorisation fs.read du moteur Bake) :
+#   docker build -t code-backend backend
+#   docker build -t code-frontend frontend-web
+#   docker compose up -d -V --no-deps frontend backend   # -V : node_modules neufs
 
 services:
 
