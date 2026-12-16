@@ -1,7 +1,7 @@
 # Les Coccinelles — Plateforme web crèche
 
-Projet de soutenance CDA (Concepteur Développeur d'Applications) — AFEC La Rochelle  
-Développé par **Sabah Salih**
+Projet de soutenance CDA (Concepteur Développeur d'Applications) — AFEC Bayonne  
+Développé par **Sabah Al-Azzawi**
 
 ---
 
